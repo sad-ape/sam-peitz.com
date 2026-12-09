@@ -1,8 +1,3 @@
-// The blind's state and physics, ported line for line from
-// Sources/App/BlindsCore.swift. The app is the reference: a change there
-// belongs here too. World units are CSS pixels: origin at the centre of the
-// window, +x right, +y up.
-
 export const Config = {
   refWidth: 402,
   pitch: 55.22,
@@ -50,17 +45,11 @@ export const Config = {
   pushGive: 0.65,
   gapShadowSize: 1.8,
   gapShadowStrength: 0.8,
-  /// Web only: a blind more than about two phones wide gets a third ladder
-  /// cord down the middle, as a real wide blind has, and a push bends a slat
-  /// only between the two cords either side of the finger.
   middleLadderWidth: 800,
 };
 
-/// The shader has room for this many slats.
 export const MAX_SLATS = 64;
 
-/// A light from how far up, towards the viewer and to one side it sits.
-/// Up is fixed: the app's lights don't follow the phone yet either.
 function light(wUp, wView, wSide) {
   let L = [wSide, wUp, -wView];
   let n = Math.hypot(...L);
@@ -73,14 +62,11 @@ function light(wUp, wView, wSide) {
   return L;
 }
 
-/// The same untidiness as the app: Swift's wrapping 64-bit product keeps the
-/// same low 16 bits as a 32-bit one.
 function jitter(i, salt) {
   const x = ((Math.imul(i, 73856093) ^ Math.imul(salt, 19349663)) & 0xFFFF) / 65535;
   return x - 0.5;
 }
 
-/// Swift's rounded(): halves away from zero.
 function round(x) { return Math.sign(x) * Math.round(Math.abs(x)); }
 
 export class BlindsModel {
@@ -106,20 +92,17 @@ export class BlindsModel {
     this.grabOffset = [0, 0];
     this.liftVel = 0;
     this.middleLadder = false;
-    // what the app turns into haptics, and the page into sound
     this.snapImpulse = 0;
     this.stackClick = false;
     this.stackedCount = 0;
   }
 
-  /// How hard the last slat landed back home, 0..1, cleared as it is read.
   takeSnapImpulse() {
     const s = this.snapImpulse;
     this.snapImpulse = 0;
     return s;
   }
 
-  /// Whether a slat joined or left the stack, cleared as it is read.
   takeStackClick() {
     const c = this.stackClick;
     this.stackClick = false;
@@ -189,8 +172,6 @@ export class BlindsModel {
   get depth() { return Config.slatDepth * this.s; }
   get cordX() { return this.width / 2 - Config.cordInset * this.s; }
 
-  /// `s` is the blind's scale from the app's 402pt-wide phone; the page sets
-  /// it so slats and type keep the proportions they have in the app.
   resize(w, h, s) {
     if (!(w > 0 && h > 0)) return;
     this.width = w;
@@ -254,8 +235,6 @@ export class BlindsModel {
     return this.fingered[i] ? Math.min(Config.creaseTwist, Math.abs(this.amp[i]) / (this.pitch * 0.85)) : 0;
   }
 
-  // input
-
   beginBend(i, x) {
     if (i < 0 || i >= this.count || this.isStacked(i)) return;
     this.apexX[i] = this.clampApex(x);
@@ -263,8 +242,6 @@ export class BlindsModel {
     this.fingered[i] = true;
   }
 
-  /// `drag` is how far the finger has moved since touching down, positive
-  /// downwards. The slat follows it one for one.
   updateBend(i, x, drag) {
     if (i < 0 || i >= this.count || this.heldAmp[i] === null) return;
     this.apexX[i] = this.clampApex(x);
@@ -278,7 +255,6 @@ export class BlindsModel {
 
   clampApex(x) {
     x = Math.min(Math.max(x, -this.cordX + 10 * this.s), this.cordX - 10 * this.s);
-    // a slat held by the middle cord doesn't fold right on it either
     if (this.middleLadder && Math.abs(x) < 10 * this.s) x = (x < 0 ? -10 : 10) * this.s;
     return x;
   }
@@ -296,7 +272,6 @@ export class BlindsModel {
     this.tiltVel = (target - this.tilt) * 9;
   }
 
-  /// Nothing moving and nothing held: the last frame drawn still stands.
   get atRest() {
     if (this.tiltVel !== 0) return false;
     for (let i = 0; i < this.count; i++) {
@@ -307,8 +282,6 @@ export class BlindsModel {
     }
     return this.liftEnabled || this.lift === 0;
   }
-
-  // integration
 
   step(dt) {
     const h = Math.min(dt, 1 / 30);
@@ -324,7 +297,6 @@ export class BlindsModel {
       if (this.lift < 0.5) this.lift = 0;
     }
 
-    // each end of the lift cord is a pendulum as long as its cord
     const tops = this.handleTops;
     for (let h = 0; h < 2; h++) {
       const target = this.swingHeld[h];
@@ -350,7 +322,6 @@ export class BlindsModel {
       this.stackClick = true;
     }
 
-    // tilt: inertia with soft end stops
     if (this.tiltVel !== 0) {
       this.tilt += this.tiltVel * dt;
       this.tiltVel *= Math.exp(-6 * dt);
@@ -360,7 +331,6 @@ export class BlindsModel {
     if (this.tilt > lim) { this.tilt = lim; this.tiltVel = Math.min(this.tiltVel, 0); }
     if (this.tilt < 0) { this.tilt = 0; this.tiltVel = Math.max(this.tiltVel, 0); }
 
-    // slats: stiff and well damped, so a released slat snaps home
     const w = 2 * Math.PI * Config.slatFrequency;
     const k = w * w, c = 2 * Config.slatDamping * w;
     const pitch = this.pitch;
@@ -374,7 +344,6 @@ export class BlindsModel {
         const was = this.amp[i];
         this.vel[i] += (-k * this.amp[i] - c * this.vel[i]) * dt;
         this.amp[i] += this.vel[i] * dt;
-        // it just passed through its rest position: that is the click
         if (was !== 0 && (was > 0) !== (this.amp[i] > 0)) {
           this.snapImpulse = Math.max(this.snapImpulse, Math.min(1, Math.abs(this.vel[i]) / 700));
         }
@@ -386,8 +355,6 @@ export class BlindsModel {
       }
     }
 
-    // A slat pushed down lands on the one below and carries it down; a slat
-    // pulled up lifts the one above.
     const give = Config.pushGive;
     for (let u = 0; u < this.count - 1; u++) {
       if (!(this.amp[u] > 0.01)) continue;
@@ -421,8 +388,6 @@ export class BlindsModel {
     }
   }
 
-  // GPU packing: two vec4 per slat, as the shader reads them
-
   packSlats(out) {
     const flatten = Config.stackFlatten * this.s;
     for (let i = 0; i < this.count; i++) {
@@ -440,11 +405,6 @@ export class BlindsModel {
     }
   }
 
-  /// `page` false: the camera is behind the blind instead of the page.
-  /// `cloud` is how much cloud goes over (1 the app's breeze), `drift` how far
-  /// it has blown, in design points. `sky`, if given, sets the light instead
-  /// of the app's: where the two suns are (up, towards the viewer, to the
-  /// side) and the colours of sun, shade and room.
   uniforms({ page = true, night = false, cloud = 0, drift = [0, 0], time = 0, sky = null } = {}) {
     const s = this.s;
     const focal = Config.eyeDistance * s;

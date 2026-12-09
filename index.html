@@ -5,13 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sam's Website</title>
 <meta name="description" content="Sam's website.">
-<!-- the tab's icon: the flower from the page -->
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- the card a shared link shows: the page's drawing, blue on white
-     (Tools/og-card.mjs; the ?v= number goes up with each new card, so apps
-     that keep the old picture fetch the new one) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.sam-peitz.com/">
 <meta property="og:title" content="Sam's Website">
@@ -24,18 +20,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <script>
-  // the page as the machine sees it: the flower in Website turns it on and
-  // off (below), and ?divs opens the page with it on
   if (new URLSearchParams(location.search).has('divs')) document.documentElement.classList.add('divs');
 </script>
 <style>
-  /* Sam's page as he drew it in Figma ("1992", 402 x 874 - a phone's whole
-     screen): one drawing, website.svg, as exported. Its points are the unit
-     here (--u), so the numbers below are the design's. On a phone 402 wide
-     it sits where it was drawn, its top 62 under the status bar; elsewhere
-     it scales to the width, or to the height from under the status bar to
-     760 (62 to 760, the drawing about centred in it), whichever is tighter,
-     centred across. */
   html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; }
   .page {
     --w: min(100vw, 100dvh * 402 / 698);
@@ -46,15 +33,10 @@
     width: var(--w);
   }
   .page img { display: block; width: 100%; height: auto; }
-  /* the drawn title, as boxes round its words (the drawing's own bounds, a
-     little padding; the boxes holding others leave room at the top for their
-     children's tags) - the heading for screen readers, and something for the
-     machine's view below to outline */
   .title { position: absolute; left: calc(77.2 * var(--u)); top: calc(284.9 * var(--u)); width: calc(246.8 * var(--u)); height: calc(191.3 * var(--u)); }
   .word { position: absolute; }
   .sams { left: calc(6 * var(--u)); top: calc(16 * var(--u)); width: calc(159.6 * var(--u)); height: calc(84.5 * var(--u)); }
   .site { left: calc(23.7 * var(--u)); top: calc(109.8 * var(--u)); width: calc(217.1 * var(--u)); height: calc(75.5 * var(--u)); }
-  /* the flower that is Website's i: a button, a fingertip round it */
   .bloom {
     position: absolute;
     left: calc(144.6 * var(--u)); top: calc(31.9 * var(--u)); width: calc(19.9 * var(--u)); height: calc(36.3 * var(--u));
@@ -63,8 +45,6 @@
   }
   .bloom::after { content: ''; position: absolute; inset: calc(-4 * var(--u)) calc(-12 * var(--u)); }
   .bloom:focus-visible { outline: 1px dotted #0000ff; }
-  /* the links: a fingertip round each of X, ig, Li, the pages (essays) and the
-     flower, scattered round the title as drawn - so the nav is no box itself */
   .links { display: contents; }
   .page a {
     position: absolute;
@@ -80,10 +60,6 @@
   .essays { left: calc(269.5 * var(--u)); top: calc(273.1 * var(--u)); }
   .flower { left: calc(111.1 * var(--u)); top: calc(219.4 * var(--u)); }
   .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  /* The page as the machine sees it (.divs, from the flower): every box
-     outlined in the drawing's blue, a faint wash inside, its tag on a chip
-     sitting on its top left corner, as a browser's inspector shows them -
-     fading in and out */
   .box { outline: 1px solid transparent; transition: outline-color 0.2s, background-color 0.2s; }
   .box::before {
     content: attr(data-tag);
@@ -101,43 +77,30 @@
   .divs .box { outline-color: #0000ff; background-color: rgba(0, 0, 255, 0.03); }
   .divs .box::before { opacity: 1; }
   .divs .page a { border-radius: 0; }
-  /* Six more styles of the same page, from the button at the bottom
-     ("change"): the drawing first, then blackletter, then the other five in
-     a new random order each time round (Sam). Nothing keeps the choice -
-     every visit opens drawn. */
 
-  /* Fraktur: set in UnifrakturCook (fonts/: Google Fonts' file, OFL), white
-     on black, its ink bled a little (#ink, below). Each word sits where the
-     drawing has its own - the title round the drawn words' middle, each
-     link's word on its icon's middle. */
   @font-face { font-family: UnifrakturCook; src: url(fonts/UnifrakturCook-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
   .fraktur, .fraktur body { background: #000; }
   .fraktur .page { color: #fff; font: 700 calc(18 * var(--u))/1 UnifrakturCook, serif; }
   :is(.fraktur, .photoshop) .word .hidden { left: 0; width: auto; height: auto; overflow: visible; clip-path: none; }
   .fraktur .word .hidden { font-size: calc(68 * var(--u)); filter: url(#ink); }
-  .fraktur .sams .hidden { top: calc(17.6 * var(--u)); }   /* its baseline at 378 */
-  .fraktur .site .hidden { top: calc(-4.2 * var(--u)); }   /* at 450: 72 under, closer than drawn */
+  .fraktur .sams .hidden { top: calc(17.6 * var(--u)); }
+  .fraktur .site .hidden { top: calc(-4.2 * var(--u)); }
   .fraktur .label, .fraktur .say { filter: url(#ink-small); }
-  /* ASCII: the title in FIGlet's Standard letters (as `figlet` sets them),
-     the links and the button in brackets, green on black like a terminal,
-     in the system's monospace */
+  @property --ink { syntax: '<length>'; inherits: false; initial-value: 0px; }
+  .fraktur :is(.word .hidden, .label, .say) { -webkit-text-stroke: var(--ink) #000; }
+  @keyframes ink { from { --ink: 0.12em; color: rgba(255, 255, 255, 0.35); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .fraktur :is(.word .hidden, .label, .say) { animation: ink 0.7s 0.2s cubic-bezier(0.2, 0.6, 0.4, 1) backwards; }
+  }
   .ascii, .ascii body { background: #000; }
   .ascii .page { color: #33ff33; font: calc(13 * var(--u))/1.15 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   .art { display: none; }
   .ascii .art { display: block; position: absolute; left: 0; margin: 0; font: inherit; font-size: calc(10.5 * var(--u)); }
-  .ascii .sams .art { top: calc(20.7 * var(--u)); }   /* its foot at 382 */
-  .ascii .site .art { top: calc(-3.1 * var(--u)); }   /* at 452 */
+  .ascii .sams .art { top: calc(20.7 * var(--u)); }
+  .ascii .site .art { top: calc(-3.1 * var(--u)); }
   .ascii .label::before, .ascii .say::before { content: '['; }
   .ascii .label::after, .ascii .say::after { content: ']'; }
-  .ascii :is(.label, .say) { white-space: pre; }   /* blanks keep their place while the letters come in */
-  /* 3D, gone PowerPoint slop (Sam: "more trashy ... like PowerPoint slop"):
-     the title is WordArt - rainbow, outlined, extruded in deep purple and
-     glossed, "Sam's" on an arch and "Website" on a wave (.wordart, an SVG
-     over the hidden words), with a reflection - tilted and swaying as
-     before. The links are in Comic Sans (Chalkboard on Apple devices), each
-     its own gradient; everything flies in its own way as the style arrives
-     (PowerPoint's entrance effects, one after another); the button is a
-     starburst; the blue a template's gradient with swooshes. */
+  .ascii :is(.label, .say) { white-space: pre; }
   .threed, .threed body { background: #0000ff; }
   .threed body::before {
     content: '';
@@ -147,11 +110,11 @@
     background:
       radial-gradient(ellipse 120% 40% at 30% 104%, transparent 60%, rgba(255, 255, 255, 0.55) 61%, rgba(255, 255, 255, 0.1) 66%, transparent 72%),
       radial-gradient(ellipse 140% 46% at 60% 112%, transparent 62%, rgba(140, 230, 255, 0.45) 63%, transparent 68%),
-      radial-gradient(circle at 25% 28%, #6f9bff 0%, #0000ff 42%, #000080 100%);   /* its light low enough that the top meets the status bar's blue */
+      radial-gradient(circle at 25% 28%, #6f9bff 0%, #0000ff 42%, #000080 100%);
   }
   .threed .page {
     color: #fff; font: 700 calc(19 * var(--u))/1 "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
-    overflow: clip;   /* words flying in from off the screen mustn't widen the page (a phone would zoom out, and the button move) */
+    overflow: clip;
   }
   .wordart { display: none; }
   .threed .wordart {
@@ -175,7 +138,7 @@
   .threed .x { --fill: linear-gradient(90deg, #ff2a2a, #ffee00, #33ee33, #00ccff, #ff44ff); }
   .threed .ig { --fill: linear-gradient(#ffc8ff, #ff33cc 55%, #8a00c8); }
   .threed .li { --fill: linear-gradient(#efffb0, #66ff33 50%, #00a080); }
-  .threed .essays { --fill: linear-gradient(#fff36b, #ff8a00 55%, #e00000); top: calc(245 * var(--u)); }   /* 28 higher, clear of the arch's 's (Sam) */
+  .threed .essays { --fill: linear-gradient(#fff36b, #ff8a00 55%, #e00000); top: calc(245 * var(--u)); }
   .threed .flower { --fill: linear-gradient(#fffbd0, #ffd400 45%, #b07800 55%, #ffe680); }
   .threed .switch {
     color: #e00000;
@@ -207,10 +170,6 @@
     .threed .li .label { animation: pp-swivel 0.8s 1s ease-out backwards; }
     .threed .switch { animation: pp-zoom 0.5s 1.2s ease-out backwards; }
   }
-  /* Old Photoshop: the layer styles everyone tried once - a chrome gradient,
-     a dark stroke, bevel and emboss, drop shadow and an outer glow (#ps,
-     below) - on the transparency checkerboard, with a lens flare in the
-     corner and marching ants round the title */
   .photoshop, .photoshop body { background: repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 16px 16px; }
   .photoshop body::before {
     content: '';
@@ -234,7 +193,7 @@
   .photoshop .sams .hidden { top: calc(30 * var(--u)); }
   .photoshop .site .hidden { top: calc(4 * var(--u)); }
   .photoshop .label { -webkit-text-stroke: 0.6px #111; filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.45)); }
-  .photoshop .title::after {   /* the selection: round the two words (73 to 302 across, 321 to 453 down), clear of Writings */
+  .photoshop .title::after {
     content: '';
     position: absolute;
     left: calc(-4.2 * var(--u)); top: calc(36.1 * var(--u));
@@ -247,22 +206,45 @@
       linear-gradient(0deg, #000 50%, #fff 0) 100% 0 / 1px 8px repeat-y;
   }
   @keyframes ants { to { background-position: 8px 0, -8px 100%, 0 -8px, 100% 8px; } }
-  @media (prefers-reduced-motion: no-preference) { .photoshop .title::after { animation: ants 0.5s linear infinite; } }
+  .photoshop .sams { transform-origin: calc(-10.2 * var(--u)) calc(20.1 * var(--u)); }
+  .photoshop .site { transform-origin: calc(-27.9 * var(--u)) calc(-73.7 * var(--u)); }
+  .photoshop .page::after {
+    content: '';
+    position: absolute;
+    left: calc(73 * var(--u) - 4px); top: calc(321 * var(--u) - 4px);
+    width: calc(229 * var(--u)); height: calc(132 * var(--u));
+    padding: 4px 9px 9px 4px;
+    pointer-events: none;
+    visibility: hidden;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath d='M1 1h6L5 3l9 9 2-2v6h-6l2-2-9-9-2 2z' fill='%23000' stroke='%23fff'/%3E%3C/svg%3E"),
+      var(--handle), var(--handle), var(--handle), var(--handle), var(--handle), var(--handle), var(--handle), var(--handle);
+    background-position:
+      calc(100% + 8.5px) calc(100% + 8.5px),
+      -3.5px -3.5px, 50% -3.5px, calc(100% + 3.5px) -3.5px,
+      -3.5px 50%, calc(100% + 3.5px) 50%,
+      -3.5px calc(100% + 3.5px), 50% calc(100% + 3.5px), calc(100% + 3.5px) calc(100% + 3.5px);
+    background-origin: content-box;
+    background-repeat: no-repeat;
+    --handle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7'%3E%3Crect x='.5' y='.5' width='6' height='6' fill='%23fff' stroke='%23000'/%3E%3C/svg%3E");
+  }
+  @keyframes ps-scale { 0% { scale: 0.3; } 75% { scale: 1.03; } }
+  @keyframes ps-size { 0% { width: calc(229 * 0.3 * var(--u)); height: calc(132 * 0.3 * var(--u)); } 75% { width: calc(229 * 1.03 * var(--u)); height: calc(132 * 1.03 * var(--u)); } }
+  @keyframes ps-shown { from, to { visibility: visible; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .photoshop .title::after { animation: ants 0.5s linear infinite, ps-size 0.8s 0.4s ease-in-out backwards; }
+    .photoshop .word { animation: ps-scale 0.8s 0.4s ease-in-out backwards; }
+    .photoshop .page::after { animation: ps-size 0.8s 0.4s ease-in-out backwards, ps-shown 1.45s; }
+  }
   .photoshop .switch {
     color: #111; background: linear-gradient(#fefefe, #cdcdcd); border: 1px solid #666; border-radius: calc(4 * var(--u));
     font: 700 calc(16 * var(--u))/1 Arial, Helvetica, sans-serif;
     box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9a9a, 2px 2px 3px rgba(0, 0, 0, 0.35);
   }
   .photoshop .switch:active { background: linear-gradient(#cdcdcd, #fefefe); }
-  /* The desktop: the page as a window on a 90s computer's teal desktop (Sam
-     asked for one more, "very iconic"). Grey bevels; the title in a navy
-     title bar with its three buttons; a menu bar; the links as icons inside
-     (pixel icons drawn here in the old 16 colours: a tile with an X, a
-     camera, a briefcase, a folder, a flower); a status bar; the button a grey
-     push button. No maker's names or logos. */
   .desktop, .desktop body { background: #008080; }
   .desktop .page { color: #000; font: calc(13 * var(--u))/1.2 "Microsoft Sans Serif", "MS Sans Serif", Tahoma, Arial, sans-serif; }
-  .desktop .title {   /* the window */
+  .desktop .title {
     left: calc(36 * var(--u)); top: calc(276 * var(--u));
     width: calc(330 * var(--u)); height: calc(250 * var(--u));
     box-sizing: border-box;
@@ -273,7 +255,7 @@
   }
   .desktop .word { position: static; display: inline; }
   .desktop .word .hidden { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
-  .desktop :is(.sams, .site, .title)::after {   /* the title bar's buttons */
+  .desktop :is(.sams, .site, .title)::after {
     content: '';
     position: absolute;
     top: calc(4px + 4 * var(--u));
@@ -284,7 +266,7 @@
   .desktop .sams::after { right: calc(4px + 38 * var(--u)); --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' shape-rendering='crispEdges'%3E%3Cpath d='M1 5h6v1h-6zM1 6h6v1h-6z'/%3E%3C/svg%3E"); }
   .desktop .site::after { right: calc(4px + 22 * var(--u)); --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h9v1h-9zM0 1h9v1h-9zM0 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM0 6h9v1h-9z'/%3E%3C/svg%3E"); }
   .desktop .title::after { right: calc(4px + 3 * var(--u)); --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h-2zM6 0h2v1h-2zM1 1h2v1h-2zM5 1h2v1h-2zM2 2h4v1h-4zM3 3h2v1h-2zM2 4h4v1h-4zM1 5h2v1h-2zM5 5h2v1h-2zM0 6h2v1h-2zM6 6h2v1h-2z'/%3E%3C/svg%3E"); }
-  .desktop .links {   /* the window's contents: a white field of icons, the menu bar above, the status bar below */
+  .desktop .links {
     display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; justify-items: center;
     position: absolute;
     left: calc(36 * var(--u) + 4px); top: calc(326 * var(--u));
@@ -323,7 +305,7 @@
     color: inherit;
     text-decoration: none;
   }
-  .desktop .page a::before {   /* its icon, in place of the tag chip of the machine's view */
+  .desktop .page a::before {
     content: '';
     position: static;
     width: calc(32 * var(--u)); height: calc(32 * var(--u));
@@ -347,17 +329,44 @@
   .desktop .switch:active { box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080; }
   .desktop .switch:active .say { translate: 1px 1px; }
   .desktop .switch:focus-visible { outline: 1px dotted #000; outline-offset: calc(-7 * var(--u)); }
-  /* all of those: the drawing gone, a word on each link, centred on its icon */
+  .desktop .page::after {
+    content: 'Sam’s Website';
+    content: 'Sam’s Website' / '';
+    display: flex; align-items: center;
+    position: absolute;
+    left: calc(36 * var(--u) + 4px); top: calc(276 * var(--u) + 4px);
+    width: calc(330 * var(--u) - 8px); height: calc(22 * var(--u));
+    box-sizing: border-box;
+    padding-left: calc(6 * var(--u));
+    overflow: hidden; white-space: nowrap;
+    color: #fff; font-weight: 700; font-size: calc(14 * var(--u)); line-height: 1;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    pointer-events: none;
+    visibility: hidden;
+  }
+  @keyframes win-fly {
+    from {
+      left: calc(153 * var(--u)); top: calc(min(calc(668 * var(--u)), calc(100dvh - 44 * var(--u))) + 40 * var(--u));
+      width: calc(96 * var(--u)); height: calc(44 * var(--u));
+      visibility: visible;
+    }
+    to { visibility: visible; }
+  }
+  @keyframes win-wait { from, to { opacity: 0; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .desktop .page::after { animation: win-fly 0.3s 0.35s linear; }
+    .desktop :is(.title, .links) { animation: win-wait 0.65s; }
+  }
   :is(.fraktur, .ascii, .threed, .photoshop, .desktop) .page > img, :is(.fraktur, .ascii, .threed, .photoshop, .desktop) .bloom { visibility: hidden; }
   .label { display: none; }
   :is(.fraktur, .ascii, .threed, .photoshop, .desktop) .label { display: block; }
-  :is(.threed, .photoshop) .label { padding: 0.3em 0.15em; margin: -0.3em -0.15em; }   /* their gradients fill only the box, so it reaches round the whole letters - a g's tail, Chalkboard's tall tops - at no size to the link */
+  :is(.threed, .photoshop) .label { padding: 0.3em 0.15em; margin: -0.3em -0.15em; }
   :is(.fraktur, .ascii, .threed, .photoshop) .page a {
     width: auto;
     height: auto;
     margin: calc(22 * var(--u)) 0 0 calc(22 * var(--u));
     padding: calc(13 * var(--u)) calc(12 * var(--u));
-    min-width: calc(44 * var(--u));   /* still a fingertip, X and all */
+    min-width: calc(44 * var(--u));
     box-sizing: border-box;
     text-align: center;
     transform: translate(-50%, -50%);
@@ -367,12 +376,6 @@
     white-space: nowrap;
   }
   :is(.fraktur, .ascii, .threed, .photoshop) :is(.page a, .switch):focus-visible { outline-color: currentColor; }
-  /* The button: "change", in the same place and at the same size in every
-     style (Sam) - only its look changes. On the drawing it's the word in
-     Sam's hand (his font's pen lines, from WigglyFont's
-     OneYearSansStrokes.json, drawn like the rest: 1 wide, round); elsewhere
-     each style's own letters, and in plain HTML the browser's own button.
-     The new style floods out from it. Where it sits is set after Plain. */
   .switch {
     display: flex; align-items: center; justify-content: center;
     padding: 0; border: 0;
@@ -386,11 +389,6 @@
   :is(.fraktur, .ascii, .threed, .photoshop, .desktop) .switch .say { display: block; }
   .fraktur .switch { color: #fff; font: 700 calc(22 * var(--u))/1 UnifrakturCook, serif; }
   .ascii .switch { color: inherit; font-size: calc(15 * var(--u)); }
-  /* Plain: the page as plain HTML - every box back to the browser's own
-     styles (Times, blue underlined links, a grey button), but each where
-     the other styles have it (Sam): the heading on the title's middle, each
-     link on its icon's middle. Last here, so it outranks the rules above;
-     the positions are won back from the revert by coming after it. */
   .plain .page, .plain .page * { all: revert; }
   .plain .page { position: absolute; left: calc(50% - var(--w) / 2); top: calc(-62 * var(--u)); width: var(--w); }
   .plain .page > img, .plain .page .bloom, .plain .page .art, .plain .page .hand, .plain .page .wordart { display: none; }
@@ -398,13 +396,13 @@
     position: absolute;
     left: calc(200.6 * var(--u)); top: calc(380.5 * var(--u));
     transform: translate(-50%, -50%);
-    font-size: 2em; font-weight: bold;   /* an h1's */
+    font-size: 2em; font-weight: bold;
     white-space: nowrap;
   }
   .plain .page .word { display: inline; }
   .plain .page a {
     position: absolute;
-    padding: calc(13 * var(--u)) calc(12 * var(--u));   /* a fingertip round each, unseen */
+    padding: calc(13 * var(--u)) calc(12 * var(--u));
     transform: translate(-50%, -50%);
     white-space: nowrap;
   }
@@ -413,12 +411,6 @@
   .plain .page .li { left: calc(287.9 * var(--u)); top: calc(554.5 * var(--u)); }
   .plain .page .essays { left: calc(291.5 * var(--u)); top: calc(295.1 * var(--u)); }
   .plain .page .flower { left: calc(133.1 * var(--u)); top: calc(241.4 * var(--u)); }
-  /* where the button sits, the same in every style - plain HTML too, which
-     the second selector wins back from the revert above: fixed to the
-     window at the drawing's 201, 730 (the page is centred across, its top 62
-     above the window; Sam had it moved down from 700), but never closer than
-     22 to the window's bottom edge (on a computer the drawing fits the
-     window's height), 96 by 44 */
   .switch, .plain .page .switch {
     position: fixed;
     left: 50%; top: calc(668 * var(--u)); top: min(calc(668 * var(--u)), calc(100dvh - 44 * var(--u)));
@@ -428,16 +420,10 @@
     transform: translate(-50%, -50%);
   }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-  .instant *, .instant *::before, .instant *::after { transition: none !important; }   /* while the style changes: no fading from one style's boxes into the next */
+  .instant *, .instant *::before, .instant *::after { transition: none !important; }
 </style>
 </head>
 <body>
-<!-- #ps: the old Photoshop style's layer effects - bevel and emboss (light
-     from the top left on the letters' blurred shape), a drop shadow and a
-     blue outer glow. And the ink of the Fraktur style: a slow wobble and a fine roughness on the
-     edges, then blurred and cut back to a hard edge a little outside the
-     letter, so it spreads and its corners round off like ink on paper (no
-     grain: Sam tried it over the page and in the letters, and dropped it) -->
 <svg class="hidden" width="0" height="0" aria-hidden="true">
   <filter id="ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="7" result="warp"/>
@@ -525,18 +511,14 @@ __        __   _         _ _
   show(document.documentElement.classList.contains('divs'));
   bloom.addEventListener('click', () => show(!document.documentElement.classList.contains('divs')));
 
-  // The button: the drawing first, then blackletter, then the other five in
-  // a new random order each time round, and back to the drawing (Sam). Where
-  // the browser has view transitions the new style floods out from the
-  // button in a circle; elsewhere, or with reduced motion, it just changes.
   const flip = document.querySelector('.switch');
   const tint = document.querySelector('meta[name="theme-color"]');
-  const STYLES = { drawn: '#ffffff', fraktur: '#000000', ascii: '#000000', plain: '#ffffff', threed: '#0000ff', photoshop: '#cccccc', desktop: '#008080' };   // and each one's status bar
-  let chosen = 'drawn', queue = [];   // the style last chosen, and what's left of the round
+  const STYLES = { drawn: '#ffffff', fraktur: '#000000', ascii: '#000000', plain: '#ffffff', threed: '#0000ff', photoshop: '#cccccc', desktop: '#008080' };
+  let chosen = 'drawn', queue = [];
   const following = () => {
     if (chosen === 'drawn') return 'fraktur';
     if (!queue.length) {
-      if (chosen !== 'fraktur') return 'drawn';   // the round is over
+      if (chosen !== 'fraktur') return 'drawn';
       queue = ['ascii', 'plain', 'threed', 'photoshop', 'desktop'];
       for (let i = queue.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [queue[i], queue[j]] = [queue[j], queue[i]]; }
     }
@@ -546,14 +528,14 @@ __        __   _         _ _
     const root = document.documentElement;
     root.classList.add('instant');
     for (const s in STYLES) if (s !== 'drawn') root.classList.toggle(s, s === next);
-    void root.offsetWidth;   // the new style in place before transitions come back
+    void root.offsetWidth;
     root.classList.remove('instant');
     tint.content = STYLES[next];
-    if (next !== 'drawn') show(false);   // the boxes belong to the drawing
+    if (next !== 'drawn') show(false);
     if (next === 'ascii') decode(); else settle();
   };
   flip.addEventListener('click', async () => {
-    const next = chosen = following();   // chosen now, so a quick second tap moves on even before this one shows
+    const next = chosen = following();
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return setStyle(next);
     await document.fonts.load('700 1em UnifrakturCook').catch(() => {});
     const r = flip.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -562,13 +544,9 @@ __        __   _         _ _
       document.documentElement.animate(
         { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
         { duration: 700, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' });
-    }).catch(() => {});   // skipped by a second tap: the style still changed
+    }).catch(() => {});
   });
 
-  // ASCII comes in like a hacker film (Sam): every letter flickers through
-  // random characters for a moment (a new one 20 times a second) and locks
-  // into place, each at its own time, a little sooner on the left. Not with
-  // reduced motion.
   const GLYPHS = '!<>-_\\/[]{}=+*^?#%$&@01';
   const TEXTS = [...document.querySelectorAll('.art, .label, .say')].map(el => [el, [...el.textContent]]);
   let decoding = 0;
@@ -583,7 +561,7 @@ __        __   _         _ _
     const plan = TEXTS.map(([el, chars]) => {
       const width = Math.max(...chars.join('').split('\n').map(line => line.length));
       let col = 0;
-      return [el, chars, chars.map(c => {   // when each letter locks, in ms after the switch
+      return [el, chars, chars.map(c => {
         if (c === '\n') { col = 0; return 0; }
         col++;
         return c === ' ' ? 0 : 150 + 500 * col / width + 450 * Math.random();
@@ -606,5 +584,17 @@ __        __   _         _ _
     decoding = setInterval(step, 50);
   }
 </script>
+<!--
+  hey, you found the source.
+  thanks for looking, most people never do.
+
+  this page started as a drawing. the rest is plain html,
+  css and a little javascript.
+
+  tap the flower in "website", or press "change" a few times.
+  if you want to say hi, i'm on x and instagram.
+
+  sam
+-->
 </body>
 </html>

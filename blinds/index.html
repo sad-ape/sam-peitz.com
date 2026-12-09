@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sam Peitz</title>
 <meta name="description" content="hey i’m Sam. i design and build things like One Year, making things for humans like myself, using technology as a tool, not a life-substitute.">
-<!-- the tab's icon: one of the page's asterisks (SF Mono's) -->
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- the card a shared link shows: the blind half open over the page -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.sam-peitz.com/blinds/">
 <meta property="og:title" content="Sam Peitz">
@@ -19,20 +17,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A venetian blind half open over a page that says hey i’m Sam">
 <meta name="twitter:card" content="summary_large_image">
-<!-- the colour of the browser's bar, where it takes theme-color: the page's in the light of the hour, kept up to date by main.js -->
 <meta name="theme-color" content="#d7dee0">
 <style>
   :root { --paper: #F0F5F5; --ink: #121212; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); }
-  /* Safari on a phone fills its status bar with the page's background colour
-     - the body's, over the html's - so that is the page's own as it is in
-     the light of the hour (main.js), and the paper is #page's; and it runs
-     the page on under its toolbar to the bottom of the screen: the paper and
-     the blind carry on there, by --under (main.js; nought with a mouse) */
   body { overflow: visible; background: var(--bar, var(--paper)); }
   body::after { content: ''; position: absolute; left: 0; top: 100%; width: 100vw; height: var(--under, 0px); background: var(--paper); z-index: -1; }
-  /* while the page flies (fly.js) the ground it left is space - black, the
-     stars drawn over it; the status bar darkens into it as the page climbs */
   html.flying { background: #000; }
   #page, #blind { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; height: 100dvh; }
   #blind { height: calc(100vh + var(--under, 0px)); height: calc(100dvh + var(--under, 0px)); }
@@ -42,8 +32,6 @@
     font-size: 18.55px;
     fill: var(--ink);
   }
-  /* links say it again, or a visited one (Sam's own X) is drawn in SVG's
-     default black - by night, dark on the dark page */
   #page a, #page a:visited { fill: var(--ink); }
   #blind {
     touch-action: none;
@@ -52,9 +40,7 @@
     -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
   }
-  /* the page waits under the blind's first frame */
   .veiled #page { visibility: hidden; }
-  /* Sam's print, as in someday.soon's welcome: main.js places and sizes it */
   #photo {
     position: fixed;
     left: 0;
@@ -63,7 +49,6 @@
     -webkit-user-drag: none;
   }
   .veiled #photo, .camera #photo { visibility: hidden; }
-  /* the selfie camera, behind the blind instead of the page */
   #camera {
     display: none;
     position: absolute;
@@ -92,7 +77,6 @@
     -webkit-tap-highlight-color: transparent;
   }
   .camera #close { display: block; }
-  /* the time of day, midnight to midnight: a hairline in a small pill */
   #time {
     position: fixed;
     left: 50%;
@@ -110,8 +94,6 @@
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  /* the hairline stops short of the knob either side (main.js sets where the
-     knob is, --when, 0 to 1 through the day, and how wide it is, --gap) */
   #time::-webkit-slider-runnable-track {
     height: 26px;
     background: linear-gradient(to right,
@@ -119,9 +101,6 @@
         transparent 0 calc(10px + var(--when, 0.5) * 96px + var(--gap, 11px)),
         rgba(255, 255, 255, 0.35) 0) center / 100% 1px no-repeat;
   }
-  /* the slider's own thumb is there to be dragged, but not seen: #knob is
-     drawn over it. Invisible outright - left merely unpainted, iOS still gave
-     it a square with a shadow. */
   #time::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
@@ -148,8 +127,6 @@
     box-shadow: none;
     opacity: 0;
   }
-  /* the knob: a white sun by day, the moon by night, turning from one into
-     the other (main.js draws it), exactly over the thumb */
   #knob {
     position: fixed;
     left: calc(50% - 59px + var(--when, 0.5) * 96px);
@@ -159,7 +136,6 @@
     overflow: visible;
     pointer-events: none;
   }
-  /* the time the slider is at: the visitor's own when the page opens */
   #clock {
     position: fixed;
     left: 50%;
@@ -176,10 +152,8 @@
     pointer-events: none;
   }
   .veiled #time, .camera #time, .veiled #knob, .camera #knob, .veiled #clock, .camera #clock { visibility: hidden; }
-  /* a quiet ring for the keyboard, not the browser's blue one */
   #time:focus { outline: none; }
   #time:focus-visible { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
-  /* the soundscape's switch, beside the slider */
   #sound {
     position: fixed;
     left: calc(50% + 74px);
@@ -202,9 +176,6 @@
 </head>
 <body class="veiled">
 
-<!-- Sam's page, as he drew it: every line placed by hand in his mock's pixels
-     (x where the line starts, y its baseline). The words, places and colours
-     are the same as Sources/App/PageDesign.swift. Underlined words are <a>. -->
 <svg id="page" viewBox="0 0 573.5 953.6" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg">
   <g class="group">
     <text x="69.0" y="90.7">hey i’m Sam</text>
@@ -235,10 +206,6 @@
     <text x="281.0" y="854.8"><a href="https://www.linkedin.com/in/samuel-peitz/" target="_blank" rel="noopener">L</a></text>
     <text x="316.8" y="854.8"><a href="https://www.instagram.com/sam.dape/" target="_blank" rel="noopener">I</a></text>
   </g>
-  <!-- an Easter egg: by night the words make way for a shop's sign, its
-       asterisks scattered afresh round it and sparkling in each time it comes
-       (main.js); the hours are put in the visitor's own clock's words. Kept
-       above the print, which lies from 463 down. -->
   <g id="closed" opacity="0" visibility="hidden" text-anchor="middle">
     <text x="286.75" y="348">sorry, we’re closed.</text>
     <text x="286.75" y="394">open daily</text>
@@ -268,7 +235,6 @@
 <button id="sound" type="button" class="off" aria-pressed="false" aria-label="sound"></button>
 
 <script type="module" src="main.js"></script>
-<!-- if the blind never arrives (a browser too old for it), show the page anyway -->
 <script>setTimeout(function () { document.body.classList.remove('veiled'); }, 4000);</script>
 </body>
 </html>

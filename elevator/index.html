@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stuck elevator</title>
 <meta name="description" content="The elevator experiment has ended.">
-<!-- the card a shared link shows (elevator/card.mjs draws it) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.sam-peitz.com/elevator/">
 <meta property="og:title" content="Stuck elevator">
@@ -17,15 +16,11 @@
 <meta property="og:image:alt" content="An elevator drawn from above in thin lines, a faded hello? on its floor and a blue answer: are you stuck too?">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-  /* The elevator experiment has ended (24 Nov 2026). All that's left is
-     outside, the page you got when you escaped through the vent: Times on
-     white, the words the size the elevator's letters were, a few flowers.
-     The elevator itself is in the blinds repo's history (2e2ebdd). */
   html { color-scheme: light; -webkit-text-size-adjust: 100%; }
   body { margin: 8px; background: #fff; color: #000; font-family: "Times New Roman", Times, serif;
          font-size: min(calc((100vw - 48px) * 0.0397), 14.85px);
          text-align: center;
-         display: flex; flex-direction: column; justify-content: center;   /* in the middle of the window */
+         display: flex; flex-direction: column; justify-content: center;
          min-height: calc(100vh - 16px); min-height: calc(100dvh - 16px); }
   p { margin: 0; }
   .flower { position: absolute; margin: 0; font: inherit; font-family: "Courier New", Courier, monospace; line-height: 1.15; text-align: left; }
@@ -34,8 +29,6 @@
 <body>
 <p class="outside">The elevator experiment has ended.<br>Enjoy your time. Go outside.</p>
 <script>
-// Six little flowers, scattered afresh each time round the words, clear of
-// them and of each other, in turn above and below
 const FLOWERS = [[' @ ', '\\|/', ' | '], [' _ ', '(_)', ' | '], [' * ', '\\|/', ' | '], ['(@)', ' | ', '\\|/'], [' o ', '\\|/', ' | ']];
 function plant() {
   const words = document.querySelector('.outside').getBoundingClientRect(), placed = [];
@@ -63,7 +56,7 @@ function plant() {
   }
 }
 plant();
-let plantedFor = innerWidth + 'x' + innerHeight, replant;   // turned or resized: planted again round the words where they are now
+let plantedFor = innerWidth + 'x' + innerHeight, replant;
 addEventListener('resize', () => {
   clearTimeout(replant);
   replant = setTimeout(() => {

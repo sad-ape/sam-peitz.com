@@ -1,52 +1,27 @@
-// Sound, made here as it plays, so nothing repeats or loops audibly. Far in
-// the back: wind that comes and goes, wind chimes it knocks together, birds
-// now and then by day. Close by: the blind itself - thin metal slats ticking
-// as they turn, clicking home when let go, a cord running through the rail -
-// the sounds the app gives as haptics. On a computer main.js turns it on
-// from the start, and it sounds as soon as the browser allows. On a phone it
-// starts off, until the speaker is pressed: there it stayed silent under a
-// speaker showing on, even after a touch.
-
-const CHIME = [880, 990, 1100, 1320, 1485, 1760];    // a pentatonic set, A5 to A6
-const PARTIALS = [[1, 1, 3.2], [2.76, 0.45, 1.8], [5.40, 0.22, 0.9], [8.93, 0.10, 0.5]];  // ratio, level, seconds
-/// Thin sheet metal rings at many close, inharmonic frequencies, damped
-/// almost at once: what it gives is a dry crack with a hint of metal in it,
-/// not a note. A clear sine at one pitch read as a toy.
+const CHIME = [880, 990, 1100, 1320, 1485, 1760];
+const PARTIALS = [[1, 1, 3.2], [2.76, 0.45, 1.8], [5.40, 0.22, 0.9], [8.93, 0.10, 0.5]];
 const METAL = [1, 1.41, 1.93, 2.57, 3.18];
-/// How loud: the scene far back, the blind close but quiet - twice what they
-/// first were, which on a phone came out too quiet.
 const FAR = 1.4, NEAR = 1;
-/// The tilt's squeaks, at their loudest: slight - a steady buzz, then a steady
-/// whistle, were both too much.
 const SQUEAK = 0.02;
 
 export class Soundscape {
   constructor() {
     this.ctx = null;
-    this.on = false;     // until the speaker turns it on, or main.js on a computer
-    this.day = 1;        // 0 night .. 1 day: birds only by day
-    this.wind = 0.45;    // how windy: breeze blows harder
-    this.rattle = 0;     // ticks owed to turning slats
-    this.spin = 0;       // how fast the slats have lately been turned, radians a second
-    this.squeakUntil = 0; // when the next squeak may start
+    this.on = false;
+    this.day = 1;
+    this.wind = 0.45;
+    this.rattle = 0;
+    this.spin = 0;
+    this.squeakUntil = 0;
   }
 
-  /// On a touch, click or key, when the speaker turns it on, and once as the
-  /// page opens on a computer (`opening`), which may allow it: starts the
-  /// sound, or wakes it if the browser put it to sleep. Browsers count only
-  /// some of these as the visitor's own - the end of a touch, a click, a key,
-  /// not a finger going down - and sound set up outside one stayed silent on
-  /// iPhones (while the speaker, set up inside a tap, worked). So it is made
-  /// inside one, and until it is really playing, each one tries again.
   wake(opening = false) {
     if (!this.on) return;
     const own = !navigator.userActivation || navigator.userActivation.isActive;
     if (!own && !opening) return;
     if (!this.ctx) this.build();
     if (this.ctx.state === 'running' && this.ctx.currentTime > 0) return;
-    this.ctx.resume().catch(() => {});       // refused outside a touch or a key: the next one tries again
-    // iOS lets a page make sound only once something starts playing inside
-    // a touch that has ended or a tap: a single silent sample does it
+    this.ctx.resume().catch(() => {});
     const blip = this.ctx.createBufferSource();
     blip.buffer = this.ctx.createBuffer(1, 1, this.ctx.sampleRate);
     blip.connect(this.ctx.destination);
@@ -66,7 +41,6 @@ export class Soundscape {
     else setTimeout(() => { if (!this.on) this.ctx.suspend(); }, 1500);
   }
 
-  /// Quiet while the page can't be seen.
   pause(hidden) {
     if (!this.ctx) return;
     if (hidden) this.ctx.suspend();
@@ -80,7 +54,6 @@ export class Soundscape {
     this.out = ctx.createGain();
     this.out.connect(ctx.destination);
 
-    // far away: the top taken off, a room around it, fading in
     this.far = ctx.createGain();
     this.far.gain.value = 0;
     this.far.gain.setTargetAtTime(FAR, ctx.currentTime, 1.2);
@@ -94,7 +67,6 @@ export class Soundscape {
     wet.gain.value = 0.55;
     this.room.connect(wet).connect(this.far);
 
-    // close by: the blind, dry
     this.near = ctx.createGain();
     this.near.gain.value = NEAR;
     this.near.connect(this.out);
@@ -107,8 +79,6 @@ export class Soundscape {
     this.birds();
   }
 
-  /// Wind: air, not surf - pink noise with the rumble taken out, through a
-  /// band that the gusts push up and open, and a thin whistle over it.
   buildWind() {
     const ctx = this.ctx;
     const src = loop(ctx, this.noise);
@@ -134,17 +104,11 @@ export class Soundscape {
     low.connect(this.whistle).connect(this.whistleGain).connect(this.far);
   }
 
-  /// What the hand makes: the tilt squeaking while a cord is dragged, like
-  /// metal louvres in a vent - a bright, rough tone, its pitch never quite
-  /// steady, sounded in short squeaks (squeak) - and the lift cord running
-  /// through the rail. (A steady tone read as a buzz, and higher and purer,
-  /// as a whistle.)
   buildHands() {
     const ctx = this.ctx;
     this.squeakTone = ctx.createOscillator();
     this.squeakTone.type = 'sawtooth';
     this.squeakTone.frequency.value = 2800;
-    // metal catching and slipping: the pitch shaken by a little noise
     const shake = ctx.createBiquadFilter();
     shake.type = 'lowpass';
     shake.frequency.value = 500;
@@ -173,9 +137,6 @@ export class Soundscape {
     this.rub = bed(2300, 1.6);
   }
 
-  /// Every sixth of a second the wind picks where it's heading - quick and
-  /// uneven, as gusts are, not the slow swell of waves - and now and then
-  /// knocks the chimes.
   gusts() {
     let walk = Math.random(), speed = 0;
     const tick = () => {
@@ -184,11 +145,10 @@ export class Soundscape {
         walk = Math.min(Math.max(walk + speed, 0), 1);
         const gust = this.wind * (0.25 + 0.75 * walk);
         const now = this.ctx.currentTime;
-        this.windGain.gain.setTargetAtTime(0.05 * gust, now, 0.4);          // toned back
+        this.windGain.gain.setTargetAtTime(0.05 * gust, now, 0.4);
         this.band.frequency.setTargetAtTime(700 + 1000 * gust, now, 0.5);
         this.whistleGain.gain.setTargetAtTime(0.005 * gust * gust, now, 0.6);
         this.whistle.frequency.setTargetAtTime(1800 + 700 * walk, now, 0.8);
-        // the harder it blows, the more the chimes knock together
         if (Math.random() < 0.01 + 0.25 * Math.max(gust - 0.35, 0)) this.chime(now + Math.random() * 0.15);
       }
       setTimeout(tick, 160);
@@ -196,19 +156,16 @@ export class Soundscape {
     tick();
   }
 
-  /// One tube struck: a few inharmonic partials ringing away.
   chime(at) {
     const ctx = this.ctx;
     const f = CHIME[Math.floor(Math.random() * CHIME.length)];
     const out = this.panned((Math.random() - 0.5) * 1.2, this.far, this.room);
-    out.gain.value = 0.012 * (0.5 + Math.random() * 0.5);     // kept back: they stood out
+    out.gain.value = 0.012 * (0.5 + Math.random() * 0.5);
     for (const [ratio, level, decay] of PARTIALS) {
       tone(ctx, out, f * ratio * (1 + (Math.random() - 0.5) * 0.004), level, at, 0.003, decay);
     }
   }
 
-  /// Now and then a bird somewhere off: a short phrase of chirps, sweeps up
-  /// or down, sometimes a trill. Only by day.
   birds() {
     const next = () => setTimeout(() => {
       if (this.live && Math.random() < this.day) this.phrase();
@@ -250,20 +207,12 @@ export class Soundscape {
     }
   }
 
-  // ------------------------------------------------------------- the blind
-
-  /// Something thin and hard knocked: a crack of noise - most of it - and a
-  /// few short, slightly detuned partials of the metal, each knock a little
-  /// different. `pitch` moves the whole thing up or down (lower is duller,
-  /// plastic), `ring` is how long the metal lasts, `tone` how much of it
-  /// there is against the crack, `knock` a dull thud of what it hits.
   strike({ level, pitch = 1, ring = 0.025, tone: metal = 0.3, knock = 0, when = null, pan = 0 }) {
     if (!this.live) return;
     const ctx = this.ctx;
     when ??= ctx.currentTime;
     const out = this.panned(pan, this.near);
     out.gain.value = level;
-    // the crack
     const n = ctx.createBufferSource();
     n.buffer = this.click;
     n.playbackRate.value = 0.75 + Math.random() * 0.5;
@@ -275,27 +224,20 @@ export class Soundscape {
     lp.frequency.value = 9000 * Math.min(pitch, 1.2);
     n.connect(hp).connect(lp).connect(out);
     n.start(when);
-    // the metal: close, inharmonic, each a little off, gone almost at once
     const base = 2500 * pitch * (0.8 + Math.random() * 0.4);
     for (const r of METAL) {
       const level = metal * (0.3 + Math.random() * 0.7) / METAL.length;
       tone(ctx, out, base * r * (0.96 + Math.random() * 0.08), level, when, 0.0005, ring * (0.5 + Math.random()));
     }
-    // what it knocks against
     if (knock) tone(ctx, out, 480 * pitch * (0.85 + Math.random() * 0.3), knock, when, 0.001, 0.018);
   }
 
-  /// A finger on a slat: barely a touch.
   touch() { this.strike({ level: 0.04, pitch: 1.25, ring: 0.01, tone: 0.15 }); }
 
-  /// A slat let go, landing back against its ladder rung: the app's click.
   snap(strength) {
     this.strike({ level: 0.06 + 0.12 * strength, pitch: 0.95, ring: 0.035, tone: 0.35, knock: 0.25 });
   }
 
-  /// Turned as far as it goes. Shut, the slats land on one another one after
-  /// the next down the blind - a quick cascade of clacks, fading as it runs
-  /// down; wide open they only stop against their rungs, a shorter one.
   clack(strength, shut = true) {
     if (!this.live) return;
     const now = this.ctx.currentTime;
@@ -309,7 +251,6 @@ export class Soundscape {
     }
   }
 
-  /// The cord lock catching as a pull is let go: a small ratchet, two clicks.
   lock() {
     if (!this.live) return;
     const now = this.ctx.currentTime;
@@ -317,15 +258,11 @@ export class Soundscape {
     this.strike({ level: 0.015, pitch: 0.6, ring: 0.008, tone: 0.15, knock: 0.4, when: now + 0.018, pan: 0.3 });
   }
 
-  /// A slat joining the stack under the raised blind, or leaving it: a soft,
-  /// muffled knock - raising and lowering read as too clicky with more.
   stack() {
     this.strike({ level: 0.022, pitch: 0.5 + Math.random() * 0.12, ring: 0.012, tone: 0.12, knock: 0.6,
                   pan: (Math.random() - 0.5) * 0.4 });
   }
 
-  /// The thrusters (an Easter egg, fly.js): cold gas blowing - a loud, wide
-  /// hiss, roughened a little - as hard as they blow, 0..1.
   thrust(level) {
     if (!this.live || (!this.thrustGain && level <= 0)) return;
     const ctx = this.ctx, now = ctx.currentTime;
@@ -345,8 +282,6 @@ export class Soundscape {
     this.thrustGain.gain.setTargetAtTime(0.35 * level * (0.85 + Math.random() * 0.3), now, level > 0 ? 0.04 : 0.15);
   }
 
-  /// The page landing hard (an Easter egg, fly.js): a low thump through the
-  /// floor - a boom falling away, a dull whump of air - and the knock of it.
   thud() {
     if (!this.live) return;
     const ctx = this.ctx, now = ctx.currentTime;
@@ -369,12 +304,8 @@ export class Soundscape {
     this.strike({ level: 0.12, pitch: 0.4, ring: 0.02, tone: 0.1, knock: 1 });
   }
 
-  /// A pull taken in hand: a small, dull plastic tock.
   grab() { this.strike({ level: 0.05, pitch: 0.45, ring: 0.015, tone: 0.15, knock: 0.5, pan: 0.3 }); }
 
-  /// The blind giving way (an Easter egg): the cord lock lets go with a
-  /// snap, then the slats clatter down onto one another for most of a
-  /// second, thinning out as they settle.
   crash() {
     if (!this.live) return;
     const now = this.ctx.currentTime;
@@ -388,16 +319,9 @@ export class Soundscape {
     }
   }
 
-  /// Slats turning, radians a second. While the blind is being opened or
-  /// shut - a hand on a cord, or a double tap - the tilt squeaks now and then,
-  /// more often, a little louder and higher the faster it goes, with a few
-  /// dry ticks of slats on rungs. Let go mid-drag, it stops: slats coasting
-  /// on make no sound until they hit an end.
   turning(speed, dt, dragging) {
     if (!this.live) return;
     const now = this.ctx.currentTime;
-    // a hand moves in fits and starts, with frames where it hasn't moved at
-    // all: held for a moment, so a steady turn reads as one
     this.spin = Math.max(speed, this.spin * Math.exp(-dt / 0.04));
     const v = dragging ? Math.min(this.spin / 2, 1) : 0;
     if (dragging && this.spin > 0.1 && now >= this.squeakUntil) this.squeak(now, v);
@@ -412,9 +336,6 @@ export class Soundscape {
     if (this.rattle > 1) this.rattle = 0;
   }
 
-  /// One squeak of the tilt, `v` 0..1 how fast it turns: the metal catches,
-  /// its pitch slides up a little and back, and it lets go - then a pause,
-  /// shorter the faster the turn.
   squeak(at, v) {
     const length = 0.05 + 0.04 * v + Math.random() * 0.08;
     const f = (2400 + 800 * v) * (0.9 + Math.random() * 0.2);
@@ -434,15 +355,12 @@ export class Soundscape {
     this.squeakUntil = at + length + (0.28 - 0.2 * v) * (0.5 + Math.random());
   }
 
-  /// The lift cord running through the rail, as fast as the blind moves: a
-  /// rub with the grain of the cord in it.
   cord(speed) {
     if (!this.live) return;
     const v = Math.min(Math.abs(speed) / 900, 1) * (0.6 + Math.random() * 0.8);
     this.rub.gain.setTargetAtTime(0.03 * v, this.ctx.currentTime, 0.02);
   }
 
-  /// A gain on its way to `to` (and `also`), panned left or right.
   panned(pan, to, also) {
     const g = this.ctx.createGain();
     let last = g;
@@ -458,7 +376,6 @@ export class Soundscape {
   }
 }
 
-/// A sine that starts at `at`, rises in `attack` and dies away over `decay`.
 function tone(ctx, out, freq, level, at, attack, decay) {
   const osc = ctx.createOscillator();
   osc.frequency.value = freq;
@@ -479,8 +396,6 @@ function loop(ctx, buffer) {
   return src;
 }
 
-/// Pink noise that loops without a seam: the end is crossfaded into the
-/// start, so the last sample leads straight into the first.
 function pinkNoise(ctx, seconds) {
   const len = Math.floor(ctx.sampleRate * seconds), fade = Math.floor(ctx.sampleRate * 0.5);
   const buf = ctx.createBuffer(2, len, ctx.sampleRate);
@@ -508,7 +423,6 @@ function pinkNoise(ctx, seconds) {
   return buf;
 }
 
-/// The contact in a tick: a few milliseconds of noise, dying fast.
 function clickNoise(ctx) {
   const len = Math.floor(ctx.sampleRate * 0.012);
   const buf = ctx.createBuffer(1, len, ctx.sampleRate);
@@ -517,8 +431,6 @@ function clickNoise(ctx) {
   return buf;
 }
 
-/// A room to put it all in: a few seconds of decaying noise, darker as it
-/// dies away.
 function impulse(ctx, seconds) {
   const len = Math.floor(ctx.sampleRate * seconds);
   const buf = ctx.createBuffer(2, len, ctx.sampleRate);

@@ -101,7 +101,7 @@
   .divs .box { outline-color: #0000ff; background-color: rgba(0, 0, 255, 0.03); }
   .divs .box::before { opacity: 1; }
   .divs .page a { border-radius: 0; }
-  /* Three more styles of the same page, from the button at the bottom
+  /* Five more styles of the same page, from the button at the bottom
      ("change"): each tap picks one of the others at random. Nothing keeps
      the choice - every visit opens drawn. */
 
@@ -112,7 +112,8 @@
   @font-face { font-family: UnifrakturCook; src: url(fonts/UnifrakturCook-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
   .fraktur, .fraktur body { background: #000; }
   .fraktur .page { color: #fff; font: 700 calc(18 * var(--u))/1 UnifrakturCook, serif; }
-  .fraktur .word .hidden { left: 0; width: auto; height: auto; overflow: visible; clip-path: none; font-size: calc(68 * var(--u)); filter: url(#ink); }
+  :is(.fraktur, .threed, .photoshop) .word .hidden { left: 0; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .fraktur .word .hidden { font-size: calc(68 * var(--u)); filter: url(#ink); }
   .fraktur .sams .hidden { top: calc(17.6 * var(--u)); }   /* its baseline at 378 */
   .fraktur .site .hidden { top: calc(-4.2 * var(--u)); }   /* at 450: 72 under, closer than drawn */
   .fraktur .label, .fraktur .say { filter: url(#ink-small); }
@@ -127,11 +128,98 @@
   .ascii .site .art { top: calc(-3.1 * var(--u)); }   /* at 452 */
   .ascii .label::before, .ascii .say::before { content: '['; }
   .ascii .label::after, .ascii .say::after { content: ']'; }
-  /* both: the drawing gone, a word on each link, centred on its icon */
-  :is(.fraktur, .ascii) .page > img, :is(.fraktur, .ascii) .bloom { visibility: hidden; }
+  /* coming in, each piece flickers on like an old screen warming up, one
+     after another - two dips each, so under three flashes a second, and
+     not at all with reduced motion */
+  @keyframes flicker { 0% { opacity: 0; } 8% { opacity: 1; } 20% { opacity: 0.15; } 30% { opacity: 1; } 55% { opacity: 0.3; } 63% { opacity: 1; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .ascii :is(.art, .label, .say) { animation: flicker 1.2s steps(1, end) both; }
+    .ascii .site .art { animation-delay: 0.12s; }
+    .ascii .links a:nth-child(1) .label { animation-delay: 0.3s; }
+    .ascii .links a:nth-child(2) .label { animation-delay: 0.42s; }
+    .ascii .links a:nth-child(3) .label { animation-delay: 0.36s; }
+    .ascii .links a:nth-child(4) .label { animation-delay: 0.24s; }
+    .ascii .links a:nth-child(5) .label { animation-delay: 0.18s; }
+    .ascii .say { animation-delay: 0.55s; }
+  }
+  /* 3D: heavy rounded type made solid - white faces on Sam's blue, their
+     sides stepping back into it (--solid: a stack of offset copies, in em so
+     it scales with each word) - the title tilted in perspective, swaying
+     slowly, and the button a key that goes down when pressed */
+  .threed, .threed body { background: #0000ff; }
+  .threed {
+    --solid: 0.01em 0.01em 0 #0000d8, 0.02em 0.02em 0 #0000d0, 0.03em 0.03em 0 #0000c8, 0.04em 0.04em 0 #0000c0,
+             0.05em 0.05em 0 #0000b8, 0.06em 0.06em 0 #0000b0, 0.07em 0.07em 0 #0000a8, 0.08em 0.08em 0 #0000a0,
+             0.09em 0.09em 0 #000098, 0.1em 0.1em 0 #000090, 0.11em 0.11em 0 #000088, 0.12em 0.12em 0 #000080,
+             0.16em 0.22em 0.2em rgba(0, 0, 40, 0.45);
+  }
+  .threed .page { color: #fff; font: 900 calc(18 * var(--u))/1 ui-rounded, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .threed .word .hidden { font-size: calc(58 * var(--u)); text-shadow: var(--solid); }
+  .threed .sams .hidden { top: calc(23 * var(--u)); }
+  .threed .site .hidden { top: calc(-2 * var(--u)); }
+  .threed .title { transform: perspective(calc(700 * var(--u))) rotateX(14deg) rotateY(-12deg); }
+  @keyframes sway { to { transform: perspective(calc(700 * var(--u))) rotateX(8deg) rotateY(12deg); } }
+  @media (prefers-reduced-motion: no-preference) { .threed .title { animation: sway 6s ease-in-out infinite alternate; } }
+  .threed .label { text-shadow: var(--solid); }
+  .threed .switch {
+    color: #0000ff; background: #fff; border-radius: calc(12 * var(--u));
+    font: 900 calc(18 * var(--u))/1 ui-rounded, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    box-shadow: 0 calc(5 * var(--u)) 0 #000090, 0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 40, 0.5);
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .threed .switch:active { transform: translate(-50%, calc(-50% + 4 * var(--u))); box-shadow: 0 calc(1 * var(--u)) 0 #000090, 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 40, 0.5); }
+  /* Old Photoshop: the layer styles everyone tried once - a chrome gradient,
+     a dark stroke, bevel and emboss, drop shadow and an outer glow (#ps,
+     below) - on the transparency checkerboard, with a lens flare in the
+     corner and marching ants round the title */
+  .photoshop, .photoshop body { background: repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 16px 16px; }
+  .photoshop body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 82% 14%, #fff 0, rgba(255, 255, 255, 0.95) 0.6vmax, rgba(255, 240, 200, 0.55) 1.6vmax, rgba(255, 200, 120, 0.18) 5vmax, transparent 11vmax),
+      radial-gradient(circle at 82% 14%, transparent 13vmax, rgba(255, 190, 110, 0.25) 13.6vmax, transparent 14.8vmax),
+      radial-gradient(circle at 64% 34%, rgba(130, 210, 255, 0.3) 0 1.6vmax, transparent 1.8vmax),
+      radial-gradient(circle at 52% 48%, rgba(255, 150, 200, 0.22) 0 2.6vmax, transparent 2.8vmax),
+      radial-gradient(circle at 44% 57%, rgba(170, 255, 170, 0.2) 0 1vmax, transparent 1.2vmax);
+  }
+  .photoshop .page { color: #111; font: 900 calc(18 * var(--u))/1 "Arial Black", "Arial Rounded MT Bold", Arial, sans-serif; }
+  .photoshop :is(.word .hidden, .label) {
+    background: linear-gradient(180deg, #fff 0%, #e6e6e6 40%, #4a4a4a 50%, #a8a8a8 72%, #f2f2f2 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .photoshop .word .hidden { font-size: calc(44 * var(--u)); -webkit-text-stroke: calc(1 * var(--u)) #111; filter: url(#ps); }
+  .photoshop .sams .hidden { top: calc(30 * var(--u)); }
+  .photoshop .site .hidden { top: calc(4 * var(--u)); }
+  .photoshop .label { -webkit-text-stroke: 0.6px #111; filter: drop-shadow(2px 2px 1px rgba(0, 0, 0, 0.45)); }
+  .photoshop .title::after {   /* the selection: round the two words (73 to 302 across, 321 to 453 down), clear of Writings */
+    content: '';
+    position: absolute;
+    left: calc(-4.2 * var(--u)); top: calc(36.1 * var(--u));
+    width: calc(229 * var(--u)); height: calc(132 * var(--u));
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, #000 50%, #fff 0) 0 0 / 8px 1px repeat-x,
+      linear-gradient(90deg, #000 50%, #fff 0) 0 100% / 8px 1px repeat-x,
+      linear-gradient(0deg, #000 50%, #fff 0) 0 0 / 1px 8px repeat-y,
+      linear-gradient(0deg, #000 50%, #fff 0) 100% 0 / 1px 8px repeat-y;
+  }
+  @keyframes ants { to { background-position: 8px 0, -8px 100%, 0 -8px, 100% 8px; } }
+  @media (prefers-reduced-motion: no-preference) { .photoshop .title::after { animation: ants 0.5s linear infinite; } }
+  .photoshop .switch {
+    color: #111; background: linear-gradient(#fefefe, #cdcdcd); border: 1px solid #666; border-radius: calc(4 * var(--u));
+    font: 700 calc(16 * var(--u))/1 Arial, Helvetica, sans-serif;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9a9a, 2px 2px 3px rgba(0, 0, 0, 0.35);
+  }
+  .photoshop .switch:active { background: linear-gradient(#cdcdcd, #fefefe); }
+  /* all of those: the drawing gone, a word on each link, centred on its icon */
+  :is(.fraktur, .ascii, .threed, .photoshop) .page > img, :is(.fraktur, .ascii, .threed, .photoshop) .bloom { visibility: hidden; }
   .label { display: none; }
-  :is(.fraktur, .ascii) .label { display: block; }
-  :is(.fraktur, .ascii) .page a {
+  :is(.fraktur, .ascii, .threed, .photoshop) .label { display: block; }
+  :is(.fraktur, .ascii, .threed, .photoshop) .page a {
     width: auto;
     height: auto;
     margin: calc(22 * var(--u)) 0 0 calc(22 * var(--u));
@@ -145,7 +233,7 @@
     text-decoration: none;
     white-space: nowrap;
   }
-  :is(.fraktur, .ascii) :is(.page a, .switch):focus-visible { outline-color: currentColor; }
+  :is(.fraktur, .ascii, .threed, .photoshop) :is(.page a, .switch):focus-visible { outline-color: currentColor; }
   /* The button: "change", in the same place and at the same size in every
      style (Sam) - only its look changes. On the drawing it's the word in
      Sam's hand (his font's pen lines, from WigglyFont's
@@ -161,8 +249,8 @@
   .switch:focus-visible { outline: 1px dotted #0000ff; }
   .switch .hand { width: calc(60.5 * var(--u)); height: calc(19.8 * var(--u)); fill: none; stroke: currentColor; stroke-width: 49; stroke-linecap: round; stroke-linejoin: round; }
   .switch .say { display: none; }
-  :is(.fraktur, .ascii) .switch .hand { display: none; }
-  :is(.fraktur, .ascii) .switch .say { display: block; }
+  :is(.fraktur, .ascii, .threed, .photoshop) .switch .hand { display: none; }
+  :is(.fraktur, .ascii, .threed, .photoshop) .switch .say { display: block; }
   .fraktur .switch { color: #fff; font: 700 calc(22 * var(--u))/1 UnifrakturCook, serif; }
   .ascii .switch { color: inherit; font-size: calc(15 * var(--u)); }
   /* Plain: the page as plain HTML - every box back to the browser's own
@@ -191,7 +279,9 @@
 </style>
 </head>
 <body>
-<!-- the ink of the Fraktur style: a slow wobble and a fine roughness on the
+<!-- #ps: the old Photoshop style's layer effects - bevel and emboss (light
+     from the top left on the letters' blurred shape), a drop shadow and a
+     blue outer glow. And the ink of the Fraktur style: a slow wobble and a fine roughness on the
      edges, then blurred and cut back to a hard edge a little outside the
      letter, so it spreads and its corners round off like ink on paper (no
      grain: Sam tried it over the page and in the letters, and dropped it) -->
@@ -203,6 +293,23 @@
     <feDisplacementMap in="wobble" in2="fibre" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough"/>
     <feGaussianBlur in="rough" stdDeviation="1"/>
     <feComponentTransfer><feFuncA type="linear" slope="6" intercept="-2.2"/></feComponentTransfer>
+  </filter>
+  <filter id="ps" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.5" result="soft"/>
+    <feSpecularLighting in="soft" surfaceScale="4" specularConstant="0.9" specularExponent="18" lighting-color="#fff" result="shine">
+      <feDistantLight azimuth="225" elevation="40"/>
+    </feSpecularLighting>
+    <feComposite in="shine" in2="SourceAlpha" operator="in" result="shine"/>
+    <feComposite in="SourceGraphic" in2="shine" operator="arithmetic" k2="1" k3="1" result="bevel"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+    <feOffset dx="4" dy="5" result="drop"/>
+    <feFlood flood-color="#000" flood-opacity="0.55"/>
+    <feComposite in2="drop" operator="in" result="shadow"/>
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2"/>
+    <feGaussianBlur stdDeviation="5" result="halo"/>
+    <feFlood flood-color="#33ccff" flood-opacity="0.9"/>
+    <feComposite in2="halo" operator="in" result="glow"/>
+    <feMerge><feMergeNode in="glow"/><feMergeNode in="shadow"/><feMergeNode in="bevel"/></feMerge>
   </filter>
   <filter id="ink-small" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="4" result="fibre"/>
@@ -247,10 +354,10 @@ __        __   _         _ _
   // a circle; elsewhere, or with reduced motion, it just changes.
   const flip = document.querySelector('.switch');
   const tint = document.querySelector('meta[name="theme-color"]');
-  const STYLES = { drawn: '#ffffff', fraktur: '#000000', ascii: '#000000', plain: '#ffffff' };   // and each one's status bar
+  const STYLES = { drawn: '#ffffff', fraktur: '#000000', ascii: '#000000', plain: '#ffffff', threed: '#0000ff', photoshop: '#cccccc' };   // and each one's status bar
   let current = 'drawn';
   const setStyle = next => {
-    for (const s of ['fraktur', 'ascii', 'plain']) document.documentElement.classList.toggle(s, s === next);
+    for (const s in STYLES) if (s !== 'drawn') document.documentElement.classList.toggle(s, s === next);
     current = next;
     tint.content = STYLES[next];
     if (next !== 'drawn') show(false);   // the boxes belong to the drawing

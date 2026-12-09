@@ -101,8 +101,8 @@
   .divs .box { outline-color: #0000ff; background-color: rgba(0, 0, 255, 0.03); }
   .divs .box::before { opacity: 1; }
   .divs .page a { border-radius: 0; }
-  /* Five more styles of the same page, from the button at the bottom
-     ("change"): the drawing first, then blackletter, then the other four in
+  /* Six more styles of the same page, from the button at the bottom
+     ("change"): the drawing first, then blackletter, then the other five in
      a new random order each time round (Sam). Nothing keeps the choice -
      every visit opens drawn. */
 
@@ -113,7 +113,7 @@
   @font-face { font-family: UnifrakturCook; src: url(fonts/UnifrakturCook-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
   .fraktur, .fraktur body { background: #000; }
   .fraktur .page { color: #fff; font: 700 calc(18 * var(--u))/1 UnifrakturCook, serif; }
-  :is(.fraktur, .threed, .photoshop) .word .hidden { left: 0; width: auto; height: auto; overflow: visible; clip-path: none; }
+  :is(.fraktur, .photoshop) .word .hidden { left: 0; width: auto; height: auto; overflow: visible; clip-path: none; }
   .fraktur .word .hidden { font-size: calc(68 * var(--u)); filter: url(#ink); }
   .fraktur .sams .hidden { top: calc(17.6 * var(--u)); }   /* its baseline at 378 */
   .fraktur .site .hidden { top: calc(-4.2 * var(--u)); }   /* at 450: 72 under, closer than drawn */
@@ -130,32 +130,83 @@
   .ascii .label::before, .ascii .say::before { content: '['; }
   .ascii .label::after, .ascii .say::after { content: ']'; }
   .ascii :is(.label, .say) { white-space: pre; }   /* blanks keep their place while the letters come in */
-  /* 3D: heavy rounded type made solid - white faces on Sam's blue, their
-     sides stepping back into it (--solid: a stack of offset copies, in em so
-     it scales with each word) - the title tilted in perspective, swaying
-     slowly, and the button a key that goes down when pressed */
+  /* 3D, gone PowerPoint slop (Sam: "more trashy ... like PowerPoint slop"):
+     the title is WordArt - rainbow, outlined, extruded in deep purple and
+     glossed, "Sam's" on an arch and "Website" on a wave (.wordart, an SVG
+     over the hidden words), with a reflection - tilted and swaying as
+     before. The links are in Comic Sans (Chalkboard on Apple devices), each
+     its own gradient; everything flies in its own way as the style arrives
+     (PowerPoint's entrance effects, one after another); the button is a
+     starburst; the blue a template's gradient with swooshes. */
   .threed, .threed body { background: #0000ff; }
-  .threed {
-    --solid: 0.01em 0.01em 0 #0000d8, 0.02em 0.02em 0 #0000d0, 0.03em 0.03em 0 #0000c8, 0.04em 0.04em 0 #0000c0,
-             0.05em 0.05em 0 #0000b8, 0.06em 0.06em 0 #0000b0, 0.07em 0.07em 0 #0000a8, 0.08em 0.08em 0 #0000a0,
-             0.09em 0.09em 0 #000098, 0.1em 0.1em 0 #000090, 0.11em 0.11em 0 #000088, 0.12em 0.12em 0 #000080,
-             0.16em 0.22em 0.2em rgba(0, 0, 40, 0.45);
+  .threed body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 120% 40% at 30% 104%, transparent 60%, rgba(255, 255, 255, 0.55) 61%, rgba(255, 255, 255, 0.1) 66%, transparent 72%),
+      radial-gradient(ellipse 140% 46% at 60% 112%, transparent 62%, rgba(140, 230, 255, 0.45) 63%, transparent 68%),
+      radial-gradient(circle at 25% 28%, #6f9bff 0%, #0000ff 42%, #000080 100%);   /* its light low enough that the top meets the status bar's blue */
   }
-  .threed .page { color: #fff; font: 900 calc(18 * var(--u))/1 ui-rounded, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
-  .threed .word .hidden { font-size: calc(58 * var(--u)); text-shadow: var(--solid); }
-  .threed .sams .hidden { top: calc(23 * var(--u)); }
-  .threed .site .hidden { top: calc(-2 * var(--u)); }
+  .threed .page {
+    color: #fff; font: 700 calc(19 * var(--u))/1 "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
+    overflow: clip;   /* words flying in from off the screen mustn't widen the page (a phone would zoom out, and the button move) */
+  }
+  .wordart { display: none; }
+  .threed .wordart {
+    display: block;
+    position: absolute;
+    left: calc(-27 * var(--u)); top: 0;
+    width: calc(300 * var(--u)); height: calc(220 * var(--u));
+    overflow: visible;
+    filter: drop-shadow(calc(3 * var(--u)) calc(6 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 50, 0.55));
+    -webkit-box-reflect: below calc(-40 * var(--u)) linear-gradient(transparent 55%, rgba(255, 255, 255, 0.35));
+  }
   .threed .title { transform: perspective(calc(700 * var(--u))) rotateX(14deg) rotateY(-12deg); }
   @keyframes sway { to { transform: perspective(calc(700 * var(--u))) rotateX(8deg) rotateY(12deg); } }
-  @media (prefers-reduced-motion: no-preference) { .threed .title { animation: sway 6s ease-in-out infinite alternate; } }
-  .threed .label { text-shadow: var(--solid); }
-  .threed .switch {
-    color: #0000ff; background: #fff; border-radius: calc(12 * var(--u));
-    font: 900 calc(18 * var(--u))/1 ui-rounded, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-    box-shadow: 0 calc(5 * var(--u)) 0 #000090, 0 calc(10 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 40, 0.5);
-    transition: transform 0.08s, box-shadow 0.08s;
+  .threed .label {
+    background: var(--fill);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: calc(0.7 * var(--u)) #1a0066;
+    filter: drop-shadow(calc(2 * var(--u)) calc(2 * var(--u)) 0 #1a0066);
   }
-  .threed .switch:active { transform: translate(-50%, calc(-50% + 4 * var(--u))); box-shadow: 0 calc(1 * var(--u)) 0 #000090, 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 40, 0.5); }
+  .threed .x { --fill: linear-gradient(90deg, #ff2a2a, #ffee00, #33ee33, #00ccff, #ff44ff); }
+  .threed .ig { --fill: linear-gradient(#ffc8ff, #ff33cc 55%, #8a00c8); }
+  .threed .li { --fill: linear-gradient(#efffb0, #66ff33 50%, #00a080); }
+  .threed .essays { --fill: linear-gradient(#fff36b, #ff8a00 55%, #e00000); }
+  .threed .flower { --fill: linear-gradient(#fffbd0, #ffd400 45%, #b07800 55%, #ffe680); }
+  .threed .switch {
+    color: #e00000;
+    font: 700 calc(17 * var(--u))/1 "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
+    transform: translate(-50%, -50%) rotate(-7deg);
+  }
+  .threed .switch::before, .threed .switch::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    clip-path: polygon(50.7% 3.0%, 58.2% 15.2%, 68.9% 7.7%, 66.9% 21.3%, 85.3% 18.3%, 77.1% 33.7%, 95.2% 31.1%, 83.3% 43.6%, 99.0% 47.1%, 85.1% 56.0%, 95.0% 70.3%, 75.7% 68.5%, 84.5% 85.5%, 71.4% 78.2%, 70.4% 94.7%, 54.9% 85.0%, 51.2% 96.1%, 43.1% 83.7%, 33.8% 93.3%, 29.4% 79.3%, 13.9% 82.8%, 23.8% 68.1%, 4.9% 71.0%, 16.8% 57.4%, 2.8% 52.8%, 18.0% 44.3%, 6.3% 29.9%, 21.8% 32.1%, 15.7% 14.0%, 34.2% 23.2%, 33.5% 6.4%, 41.2% 16.2%);
+  }
+  .threed .switch::before { inset: calc(-12 * var(--u)) calc(-8 * var(--u)); background: #e00000; }
+  .threed .switch::after { inset: calc(-8 * var(--u)) calc(-4.5 * var(--u)); background: #fff200; }
+  .threed .switch:active { scale: 0.92; }
+  @keyframes pp-spin { from { scale: 0; rotate: -540deg; } }
+  @keyframes pp-fly-left { from { translate: -100vw 0; } }
+  @keyframes pp-fly-right { from { translate: 100vw 0; } }
+  @keyframes pp-drop { 0% { translate: 0 -100vh; } 55% { translate: 0 0; } 70% { translate: 0 -40%; } 85% { translate: 0 0; } 93% { translate: 0 -12%; } }
+  @keyframes pp-zoom { 0% { scale: 0; } 70% { scale: 1.3; } }
+  @keyframes pp-swivel { from { rotate: y 1080deg; opacity: 0; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .threed .title { animation: sway 6s ease-in-out infinite alternate; }
+    .threed .wordart { animation: pp-spin 1s cubic-bezier(0.2, 0.7, 0.3, 1) backwards; }
+    .threed .flower .label { animation: pp-fly-left 0.6s 0.4s cubic-bezier(0.2, 0.8, 0.3, 1.15) backwards; }
+    .threed .essays .label { animation: pp-fly-right 0.6s 0.55s cubic-bezier(0.2, 0.8, 0.3, 1.15) backwards; }
+    .threed .x .label { animation: pp-drop 0.9s 0.7s ease-in backwards; }
+    .threed .ig .label { animation: pp-zoom 0.5s 0.85s ease-out backwards; }
+    .threed .li .label { animation: pp-swivel 0.8s 1s ease-out backwards; }
+    .threed .switch { animation: pp-zoom 0.5s 1.2s ease-out backwards; }
+  }
   /* Old Photoshop: the layer styles everyone tried once - a chrome gradient,
      a dark stroke, bevel and emboss, drop shadow and an outer glow (#ps,
      below) - on the transparency checkerboard, with a lens flare in the
@@ -203,10 +254,103 @@
     box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9a9a, 2px 2px 3px rgba(0, 0, 0, 0.35);
   }
   .photoshop .switch:active { background: linear-gradient(#cdcdcd, #fefefe); }
+  /* The desktop: the page as a window on a 90s computer's teal desktop (Sam
+     asked for one more, "very iconic"). Grey bevels; the title in a navy
+     title bar with its three buttons; a menu bar; the links as icons inside
+     (pixel icons drawn here in the old 16 colours: a tile with an X, a
+     camera, a briefcase, a folder, a flower); a status bar; the button a grey
+     push button. No maker's names or logos. */
+  .desktop, .desktop body { background: #008080; }
+  .desktop .page { color: #000; font: calc(13 * var(--u))/1.2 "Microsoft Sans Serif", "MS Sans Serif", Tahoma, Arial, sans-serif; }
+  .desktop .title {   /* the window */
+    left: calc(36 * var(--u)); top: calc(276 * var(--u));
+    width: calc(330 * var(--u)); height: calc(250 * var(--u));
+    box-sizing: border-box;
+    padding: calc(4px + 4 * var(--u)) calc(4px + 6 * var(--u));
+    color: #fff; font-weight: 700; font-size: calc(14 * var(--u)); line-height: calc(14 * var(--u));
+    background: linear-gradient(90deg, #000080, #1084d0) 4px 4px / calc(100% - 8px) calc(22 * var(--u)) no-repeat, #c0c0c0;
+    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px #808080, inset 2px 2px #fff;
+  }
+  .desktop .word { position: static; display: inline; }
+  .desktop .word .hidden { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .desktop :is(.sams, .site, .title)::after {   /* the title bar's buttons */
+    content: '';
+    position: absolute;
+    top: calc(4px + 4 * var(--u));
+    width: calc(16 * var(--u)); height: calc(14 * var(--u));
+    background: #c0c0c0 var(--mark) center / calc(9 * var(--u)) calc(7 * var(--u)) no-repeat;
+    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  }
+  .desktop .sams::after { right: calc(4px + 38 * var(--u)); --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' shape-rendering='crispEdges'%3E%3Cpath d='M1 5h6v1h-6zM1 6h6v1h-6z'/%3E%3C/svg%3E"); }
+  .desktop .site::after { right: calc(4px + 22 * var(--u)); --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h9v1h-9zM0 1h9v1h-9zM0 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM0 6h9v1h-9z'/%3E%3C/svg%3E"); }
+  .desktop .title::after { right: calc(4px + 3 * var(--u)); --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h-2zM6 0h2v1h-2zM1 1h2v1h-2zM5 1h2v1h-2zM2 2h4v1h-4zM3 3h2v1h-2zM2 4h4v1h-4zM1 5h2v1h-2zM5 5h2v1h-2zM0 6h2v1h-2zM6 6h2v1h-2z'/%3E%3C/svg%3E"); }
+  .desktop .links {   /* the window's contents: a white field of icons, the menu bar above, the status bar below */
+    display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; justify-items: center;
+    position: absolute;
+    left: calc(36 * var(--u) + 4px); top: calc(326 * var(--u));
+    width: calc(330 * var(--u) - 8px); height: calc(170 * var(--u));
+    box-sizing: border-box;
+    padding: calc(14 * var(--u)) calc(4 * var(--u));
+    row-gap: calc(12 * var(--u));
+    background: #fff;
+    box-shadow: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  }
+  .desktop .links::before {
+    content: 'File   Edit   View   Help';
+    content: 'File   Edit   View   Help' / '';
+    position: absolute;
+    left: calc(6 * var(--u)); bottom: 100%;
+    margin-bottom: calc(5 * var(--u));
+    white-space: pre;
+  }
+  .desktop .links::after {
+    content: '5 object(s)';
+    content: '5 object(s)' / '';
+    position: absolute;
+    left: 0; right: 0; top: 100%;
+    margin-top: calc(4 * var(--u));
+    height: calc(20 * var(--u));
+    padding: 0 calc(6 * var(--u));
+    line-height: calc(20 * var(--u));
+    box-shadow: inset -1px -1px #fff, inset 1px 1px #808080;
+  }
+  .desktop .page a {
+    position: static;
+    display: flex; flex-direction: column; align-items: center; gap: calc(6 * var(--u));
+    width: calc(96 * var(--u)); height: auto;
+    padding: calc(4 * var(--u)) 0;
+    border-radius: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .desktop .page a::before {   /* its icon, in place of the tag chip of the machine's view */
+    content: '';
+    position: static;
+    width: calc(32 * var(--u)); height: calc(32 * var(--u));
+    padding: 0;
+    background: var(--icon) center / contain no-repeat;
+    opacity: 1;
+  }
+  .desktop .x { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M1 1h14v1h-14zM1 2h14v1h-14zM1 3h2v1h-2zM5 3h6v1h-6zM13 3h2v1h-2zM1 4h3v1h-3zM6 4h4v1h-4zM12 4h3v1h-3zM1 5h4v1h-4zM7 5h2v1h-2zM11 5h4v1h-4zM1 6h5v1h-5zM10 6h5v1h-5zM1 7h6v1h-6zM9 7h6v1h-6zM1 8h5v1h-5zM10 8h5v1h-5zM1 9h4v1h-4zM7 9h2v1h-2zM11 9h4v1h-4zM1 10h3v1h-3zM6 10h4v1h-4zM12 10h3v1h-3zM1 11h2v1h-2zM5 11h6v1h-6zM13 11h2v1h-2zM1 12h14v1h-14zM1 13h14v1h-14z'/%3E%3Cpath fill='%23ffffff' d='M3 3h2v1h-2zM11 3h2v1h-2zM4 4h2v1h-2zM10 4h2v1h-2zM5 5h2v1h-2zM9 5h2v1h-2zM6 6h4v1h-4zM7 7h2v1h-2zM6 8h4v1h-4zM5 9h2v1h-2zM9 9h2v1h-2zM4 10h2v1h-2zM10 10h2v1h-2zM3 11h2v1h-2zM11 11h2v1h-2z'/%3E%3C/svg%3E"); }
+  .desktop .ig { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M4 3h5v1h-5zM3 4h1v1h-1zM9 4h1v1h-1zM1 5h14v1h-14zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM4 7h5v1h-5zM15 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM9 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM10 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM2 11h1v1h-1zM10 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM9 12h1v1h-1zM15 12h1v1h-1zM0 13h1v1h-1zM4 13h5v1h-5zM15 13h1v1h-1zM1 14h14v1h-14z'/%3E%3Cpath fill='%23808080' d='M4 4h5v1h-5zM14 7h1v1h-1zM4 8h5v1h-5zM14 8h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM3 10h1v1h-1zM9 10h1v1h-1zM14 10h1v1h-1zM3 11h1v1h-1zM9 11h1v1h-1zM14 11h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM14 12h1v1h-1zM13 13h2v1h-2z'/%3E%3Cpath fill='%23ffffff' d='M1 6h13v1h-13zM1 7h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM1 11h1v1h-1zM1 12h1v1h-1zM1 13h1v1h-1z'/%3E%3Cpath fill='%23c0c0c0' d='M14 6h1v1h-1zM2 7h2v1h-2zM9 7h3v1h-3zM13 7h1v1h-1zM2 8h1v1h-1zM10 8h4v1h-4zM11 9h3v1h-3zM11 10h3v1h-3zM11 11h3v1h-3zM2 12h1v1h-1zM10 12h4v1h-4zM2 13h2v1h-2zM9 13h4v1h-4z'/%3E%3Cpath fill='%23ff0000' d='M12 7h1v1h-1z'/%3E%3Cpath fill='%2300ffff' d='M5 9h3v1h-3zM4 10h1v1h-1zM6 10h3v1h-3zM4 11h5v1h-5zM5 12h3v1h-3z'/%3E%3C/svg%3E"); }
+  .desktop .li { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M6 3h4v1h-4zM5 4h2v1h-2zM9 4h2v1h-2zM1 5h14v1h-14zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM7 8h2v1h-2zM15 8h1v1h-1zM0 9h7v1h-7zM9 9h7v1h-7zM0 10h1v1h-1zM7 10h2v1h-2zM15 10h1v1h-1zM0 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM15 12h1v1h-1zM0 13h1v1h-1zM15 13h1v1h-1zM1 14h14v1h-14z'/%3E%3Cpath fill='%23800000' d='M1 6h1v1h-1zM14 6h1v1h-1zM1 7h14v1h-14zM1 8h6v1h-6zM9 8h6v1h-6zM1 10h6v1h-6zM9 10h6v1h-6zM1 11h14v1h-14zM1 12h14v1h-14zM1 13h14v1h-14z'/%3E%3Cpath fill='%23ff0000' d='M2 6h12v1h-12z'/%3E%3Cpath fill='%23ffff00' d='M7 9h2v1h-2z'/%3E%3C/svg%3E"); }
+  .desktop .essays { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M2 3h6v1h-6zM1 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM9 5h6v1h-6zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM15 8h1v1h-1zM0 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM15 12h1v1h-1zM0 13h1v1h-1zM15 13h1v1h-1zM1 14h14v1h-14z'/%3E%3Cpath fill='%23ffff00' d='M2 4h6v1h-6zM1 5h8v1h-8zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM3 7h11v1h-11zM1 8h1v1h-1zM3 8h11v1h-11zM1 9h1v1h-1zM3 9h11v1h-11zM1 10h1v1h-1zM3 10h11v1h-11zM1 11h1v1h-1zM3 11h11v1h-11zM1 12h1v1h-1zM3 12h11v1h-11zM1 13h1v1h-1z'/%3E%3Cpath fill='%23ffffff' d='M2 6h12v1h-12zM2 7h1v1h-1zM2 8h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1z'/%3E%3Cpath fill='%23808000' d='M14 7h1v1h-1zM14 8h1v1h-1zM14 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM14 12h1v1h-1zM2 13h13v1h-13z'/%3E%3C/svg%3E"); }
+  .desktop .flower { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000000' d='M5 1h5v1h-5zM3 2h2v1h-2zM10 2h2v1h-2zM2 3h1v1h-1zM7 3h1v1h-1zM12 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM7 7h1v1h-1zM12 7h1v1h-1zM3 8h2v1h-2zM10 8h2v1h-2zM5 9h2v1h-2zM8 9h2v1h-2zM2 10h3v1h-3zM6 10h1v1h-1zM8 10h1v1h-1zM1 11h1v1h-1zM5 11h2v1h-2zM8 11h1v1h-1zM10 11h3v1h-3zM2 12h1v1h-1zM6 12h1v1h-1zM8 12h2v1h-2zM13 12h1v1h-1zM3 13h4v1h-4zM8 13h1v1h-1zM12 13h1v1h-1zM6 14h1v1h-1zM8 14h4v1h-4zM6 15h1v1h-1zM8 15h1v1h-1z'/%3E%3Cpath fill='%23ff0000' d='M5 2h5v1h-5zM3 3h4v1h-4zM8 3h4v1h-4zM3 4h3v1h-3zM9 4h3v1h-3zM3 5h2v1h-2zM10 5h2v1h-2zM3 6h3v1h-3zM9 6h3v1h-3zM3 7h4v1h-4zM8 7h4v1h-4zM5 8h5v1h-5z'/%3E%3Cpath fill='%23ffff00' d='M7 4h1v1h-1zM6 5h3v1h-3zM7 6h1v1h-1z'/%3E%3Cpath fill='%23008000' d='M7 9h1v1h-1zM7 10h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM12 12h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM7 14h1v1h-1zM7 15h1v1h-1z'/%3E%3Cpath fill='%2300ff00' d='M2 11h2v1h-2zM3 12h2v1h-2zM10 12h2v1h-2zM10 13h2v1h-2z'/%3E%3C/svg%3E"); }
+  .desktop .label { padding: 1px calc(3 * var(--u)); }
+  .desktop .page a:focus-visible { outline: none; }
+  .desktop .page a:is(:focus-visible, :active) .label { background: #000080; color: #fff; outline: 1px dotted #ffff00; }
+  .desktop .switch {
+    color: #000; background: #c0c0c0;
+    font: calc(15 * var(--u))/1 "Microsoft Sans Serif", "MS Sans Serif", Tahoma, Arial, sans-serif;
+    box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  }
+  .desktop .switch:active { box-shadow: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080; }
+  .desktop .switch:active .say { translate: 1px 1px; }
+  .desktop .switch:focus-visible { outline: 1px dotted #000; outline-offset: calc(-7 * var(--u)); }
   /* all of those: the drawing gone, a word on each link, centred on its icon */
-  :is(.fraktur, .ascii, .threed, .photoshop) .page > img, :is(.fraktur, .ascii, .threed, .photoshop) .bloom { visibility: hidden; }
+  :is(.fraktur, .ascii, .threed, .photoshop, .desktop) .page > img, :is(.fraktur, .ascii, .threed, .photoshop, .desktop) .bloom { visibility: hidden; }
   .label { display: none; }
-  :is(.fraktur, .ascii, .threed, .photoshop) .label { display: block; }
+  :is(.fraktur, .ascii, .threed, .photoshop, .desktop) .label { display: block; }
   :is(.fraktur, .ascii, .threed, .photoshop) .page a {
     width: auto;
     height: auto;
@@ -237,8 +381,8 @@
   .switch:focus-visible { outline: 1px dotted #0000ff; }
   .switch .hand { width: calc(60.5 * var(--u)); height: calc(19.8 * var(--u)); fill: none; stroke: currentColor; stroke-width: 49; stroke-linecap: round; stroke-linejoin: round; }
   .switch .say { display: none; }
-  :is(.fraktur, .ascii, .threed, .photoshop) .switch .hand { display: none; }
-  :is(.fraktur, .ascii, .threed, .photoshop) .switch .say { display: block; }
+  :is(.fraktur, .ascii, .threed, .photoshop, .desktop) .switch .hand { display: none; }
+  :is(.fraktur, .ascii, .threed, .photoshop, .desktop) .switch .say { display: block; }
   .fraktur .switch { color: #fff; font: 700 calc(22 * var(--u))/1 UnifrakturCook, serif; }
   .ascii .switch { color: inherit; font-size: calc(15 * var(--u)); }
   /* Plain: the page as plain HTML - every box back to the browser's own
@@ -322,6 +466,29 @@ __        __   _         _ _
  \ \ /\ / / _ \ '_ \/ __| | __/ _ \
   \ V  V /  __/ |_) \__ \ | ||  __/
    \_/\_/ \___|_.__/|___/_|\__\___|</pre><button class="bloom box" data-tag="button" type="button" aria-label="Show the boxes" aria-pressed="false"></button></div>
+    <svg class="wordart" viewBox="0 0 300 220" aria-hidden="true">
+    <defs>
+      <linearGradient id="wa-rainbow" x2="1"><stop offset="0" stop-color="#ff1f1f"/><stop offset=".2" stop-color="#ff9a00"/><stop offset=".38" stop-color="#fff000"/><stop offset=".56" stop-color="#2ee62e"/><stop offset=".74" stop-color="#00c8ff"/><stop offset="1" stop-color="#e040ff"/></linearGradient>
+      <linearGradient id="wa-gloss" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <path id="wa-arch" d="M30 108Q150 20 270 108"/>
+      <g id="wa" font-family="Impact, Futura-CondensedExtraBold, 'Arial Black', sans-serif" text-anchor="middle">
+        <text font-size="76"><textPath href="#wa-arch" startOffset="50%">Sam’s</textPath></text>
+        <text font-size="68" x="150" y="174" dy="-6 -6 4 10 6 -2 -8" textLength="250" lengthAdjust="spacingAndGlyphs">Website</text>
+      </g>
+    </defs>
+    <use href="#wa" x="9.0" y="11.50" fill="#120048"/>
+    <use href="#wa" x="8.1" y="10.35" fill="#1a0559"/>
+    <use href="#wa" x="7.2" y="9.20" fill="#220a6a"/>
+    <use href="#wa" x="6.3" y="8.05" fill="#2a0f7b"/>
+    <use href="#wa" x="5.4" y="6.90" fill="#32148c"/>
+    <use href="#wa" x="4.5" y="5.75" fill="#3a189c"/>
+    <use href="#wa" x="3.6" y="4.60" fill="#421dad"/>
+    <use href="#wa" x="2.7" y="3.45" fill="#4a22be"/>
+    <use href="#wa" x="1.8" y="2.30" fill="#5227cf"/>
+    <use href="#wa" x="0.9" y="1.15" fill="#5a2ce0"/>
+    <use href="#wa" fill="url(#wa-rainbow)" stroke="#14004d" stroke-width="1.6"/>
+    <use href="#wa" fill="url(#wa-gloss)"/>
+    </svg>
   </div>
   <nav class="links">
     <a class="x box" data-tag="a" href="https://x.com/samdape" target="_blank" rel="noopener" aria-label="X"><span class="label">X</span></a>
@@ -338,19 +505,19 @@ __        __   _         _ _
   show(document.documentElement.classList.contains('divs'));
   bloom.addEventListener('click', () => show(!document.documentElement.classList.contains('divs')));
 
-  // The button: the drawing first, then blackletter, then the other four in
+  // The button: the drawing first, then blackletter, then the other five in
   // a new random order each time round, and back to the drawing (Sam). Where
   // the browser has view transitions the new style floods out from the
   // button in a circle; elsewhere, or with reduced motion, it just changes.
   const flip = document.querySelector('.switch');
   const tint = document.querySelector('meta[name="theme-color"]');
-  const STYLES = { drawn: '#ffffff', fraktur: '#000000', ascii: '#000000', plain: '#ffffff', threed: '#0000ff', photoshop: '#cccccc' };   // and each one's status bar
+  const STYLES = { drawn: '#ffffff', fraktur: '#000000', ascii: '#000000', plain: '#ffffff', threed: '#0000ff', photoshop: '#cccccc', desktop: '#008080' };   // and each one's status bar
   let chosen = 'drawn', queue = [];   // the style last chosen, and what's left of the round
   const following = () => {
     if (chosen === 'drawn') return 'fraktur';
     if (!queue.length) {
       if (chosen !== 'fraktur') return 'drawn';   // the round is over
-      queue = ['ascii', 'plain', 'threed', 'photoshop'];
+      queue = ['ascii', 'plain', 'threed', 'photoshop', 'desktop'];
       for (let i = queue.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [queue[i], queue[j]] = [queue[j], queue[i]]; }
     }
     return queue.shift();

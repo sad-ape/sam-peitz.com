@@ -102,8 +102,9 @@
   .divs .box::before { opacity: 1; }
   .divs .page a { border-radius: 0; }
   /* Five more styles of the same page, from the button at the bottom
-     ("change"): each tap picks one of the others at random. Nothing keeps
-     the choice - every visit opens drawn. */
+     ("change"): the drawing first, then blackletter, then the other four in
+     a new random order each time round (Sam). Nothing keeps the choice -
+     every visit opens drawn. */
 
   /* Fraktur: set in UnifrakturCook (fonts/: Google Fonts' file, OFL), white
      on black, its ink bled a little (#ink, below). Each word sits where the
@@ -128,20 +129,7 @@
   .ascii .site .art { top: calc(-3.1 * var(--u)); }   /* at 452 */
   .ascii .label::before, .ascii .say::before { content: '['; }
   .ascii .label::after, .ascii .say::after { content: ']'; }
-  /* coming in, each piece flickers on like an old screen warming up, one
-     after another - two dips each, so under three flashes a second, and
-     not at all with reduced motion */
-  @keyframes flicker { 0% { opacity: 0; } 8% { opacity: 1; } 20% { opacity: 0.15; } 30% { opacity: 1; } 55% { opacity: 0.3; } 63% { opacity: 1; } }
-  @media (prefers-reduced-motion: no-preference) {
-    .ascii :is(.art, .label, .say) { animation: flicker 1.2s steps(1, end) both; }
-    .ascii .site .art { animation-delay: 0.12s; }
-    .ascii .links a:nth-child(1) .label { animation-delay: 0.3s; }
-    .ascii .links a:nth-child(2) .label { animation-delay: 0.42s; }
-    .ascii .links a:nth-child(3) .label { animation-delay: 0.36s; }
-    .ascii .links a:nth-child(4) .label { animation-delay: 0.24s; }
-    .ascii .links a:nth-child(5) .label { animation-delay: 0.18s; }
-    .ascii .say { animation-delay: 0.55s; }
-  }
+  .ascii :is(.label, .say) { white-space: pre; }   /* blanks keep their place while the letters come in */
   /* 3D: heavy rounded type made solid - white faces on Sam's blue, their
      sides stepping back into it (--solid: a stack of offset copies, in em so
      it scales with each word) - the title tilted in perspective, swaying
@@ -276,6 +264,7 @@
     transform: translate(-50%, -50%);
   }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  .instant *, .instant *::before, .instant *::after { transition: none !important; }   /* while the style changes: no fading from one style's boxes into the next */
 </style>
 </head>
 <body>
@@ -349,22 +338,35 @@ __        __   _         _ _
   show(document.documentElement.classList.contains('divs'));
   bloom.addEventListener('click', () => show(!document.documentElement.classList.contains('divs')));
 
-  // The button: a style at random, never the one you're in. Where the
-  // browser has view transitions the new style floods out from the button in
-  // a circle; elsewhere, or with reduced motion, it just changes.
+  // The button: the drawing first, then blackletter, then the other four in
+  // a new random order each time round, and back to the drawing (Sam). Where
+  // the browser has view transitions the new style floods out from the
+  // button in a circle; elsewhere, or with reduced motion, it just changes.
   const flip = document.querySelector('.switch');
   const tint = document.querySelector('meta[name="theme-color"]');
   const STYLES = { drawn: '#ffffff', fraktur: '#000000', ascii: '#000000', plain: '#ffffff', threed: '#0000ff', photoshop: '#cccccc' };   // and each one's status bar
-  let current = 'drawn';
+  let chosen = 'drawn', queue = [];   // the style last chosen, and what's left of the round
+  const following = () => {
+    if (chosen === 'drawn') return 'fraktur';
+    if (!queue.length) {
+      if (chosen !== 'fraktur') return 'drawn';   // the round is over
+      queue = ['ascii', 'plain', 'threed', 'photoshop'];
+      for (let i = queue.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [queue[i], queue[j]] = [queue[j], queue[i]]; }
+    }
+    return queue.shift();
+  };
   const setStyle = next => {
-    for (const s in STYLES) if (s !== 'drawn') document.documentElement.classList.toggle(s, s === next);
-    current = next;
+    const root = document.documentElement;
+    root.classList.add('instant');
+    for (const s in STYLES) if (s !== 'drawn') root.classList.toggle(s, s === next);
+    void root.offsetWidth;   // the new style in place before transitions come back
+    root.classList.remove('instant');
     tint.content = STYLES[next];
     if (next !== 'drawn') show(false);   // the boxes belong to the drawing
+    if (next === 'ascii') decode(); else settle();
   };
   flip.addEventListener('click', async () => {
-    const others = Object.keys(STYLES).filter(s => s !== current);
-    const next = others[Math.floor(Math.random() * others.length)];
+    const next = chosen = following();   // chosen now, so a quick second tap moves on even before this one shows
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return setStyle(next);
     await document.fonts.load('700 1em UnifrakturCook').catch(() => {});
     const r = flip.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -375,6 +377,47 @@ __        __   _         _ _
         { duration: 700, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' });
     }).catch(() => {});   // skipped by a second tap: the style still changed
   });
+
+  // ASCII comes in like a hacker film (Sam): every letter flickers through
+  // random characters for a moment (a new one 20 times a second) and locks
+  // into place, each at its own time, a little sooner on the left. Not with
+  // reduced motion.
+  const GLYPHS = '!<>-_\\/[]{}=+*^?#%$&@01';
+  const TEXTS = [...document.querySelectorAll('.art, .label, .say')].map(el => [el, [...el.textContent]]);
+  let decoding = 0;
+  function settle() {
+    clearInterval(decoding);
+    for (const [el, chars] of TEXTS) el.textContent = chars.join('');
+  }
+  function decode() {
+    settle();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const start = performance.now();
+    const plan = TEXTS.map(([el, chars]) => {
+      const width = Math.max(...chars.join('').split('\n').map(line => line.length));
+      let col = 0;
+      return [el, chars, chars.map(c => {   // when each letter locks, in ms after the switch
+        if (c === '\n') { col = 0; return 0; }
+        col++;
+        return c === ' ' ? 0 : 150 + 500 * col / width + 450 * Math.random();
+      })];
+    });
+    const step = () => {
+      const t = performance.now() - start;
+      let busy = false;
+      for (const [el, chars, at] of plan) {
+        let out = '';
+        chars.forEach((c, i) => {
+          if (t >= at[i]) out += c;
+          else { busy = true; out += t >= at[i] - 300 ? GLYPHS[Math.random() * GLYPHS.length | 0] : ' '; }
+        });
+        el.textContent = out;
+      }
+      if (!busy) clearInterval(decoding);
+    };
+    step();
+    decoding = setInterval(step, 50);
+  }
 </script>
 </body>
 </html>

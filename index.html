@@ -101,8 +101,8 @@
   .divs .box { outline-color: #0000ff; background-color: rgba(0, 0, 255, 0.03); }
   .divs .box::before { opacity: 1; }
   .divs .page a { border-radius: 0; }
-  /* Three more styles of the same page, from the button at the bottom: each
-     tap picks one of the others at random (Sam's "randomize"). Nothing keeps
+  /* Three more styles of the same page, from the button at the bottom
+     ("change"): each tap picks one of the others at random. Nothing keeps
      the choice - every visit opens drawn. */
 
   /* Fraktur: set in UnifrakturCook (fonts/: Google Fonts' file, OFL), white
@@ -127,7 +127,6 @@
   .ascii .site .art { top: calc(-3.1 * var(--u)); }   /* at 452 */
   .ascii .label::before, .ascii .say::before { content: '['; }
   .ascii .label::after, .ascii .say::after { content: ']'; }
-  .ascii .say { text-transform: lowercase; }
   /* both: the drawing gone, a word on each link, centred on its icon */
   :is(.fraktur, .ascii) .page > img, :is(.fraktur, .ascii) .bloom { visibility: hidden; }
   .label { display: none; }
@@ -147,27 +146,25 @@
     white-space: nowrap;
   }
   :is(.fraktur, .ascii) :is(.page a, .switch):focus-visible { outline-color: currentColor; }
-  /* The button: "randomize" in Sam's hand on the drawing (his font's pen
-     lines, from WigglyFont's OneYearSansStrokes.json, drawn like the rest:
-     1 wide, round), in each style's own letters elsewhere. The new style
-     floods out from it. */
+  /* The button: "change", in the same place and at the same size in every
+     style (Sam) - only its look changes. On the drawing it's the word in
+     Sam's hand (his font's pen lines, from WigglyFont's
+     OneYearSansStrokes.json, drawn like the rest: 1 wide, round); elsewhere
+     each style's own letters, and in plain HTML the browser's own button.
+     The new style floods out from it. Where it sits is set after Plain. */
   .switch {
-    position: absolute;
-    left: calc(201 * var(--u)); top: calc(700 * var(--u));
-    min-width: calc(44 * var(--u)); min-height: calc(44 * var(--u));
-    transform: translate(-50%, -50%);
     display: flex; align-items: center; justify-content: center;
-    margin: 0; padding: 0 calc(12 * var(--u)); border: 0;
+    padding: 0; border: 0;
     background: none; color: #0000ff; font: inherit; white-space: nowrap; cursor: pointer; appearance: none;
     -webkit-tap-highlight-color: transparent;
   }
   .switch:focus-visible { outline: 1px dotted #0000ff; }
-  .switch .hand { width: calc(90.9 * var(--u)); height: calc(15.5 * var(--u)); fill: none; stroke: currentColor; stroke-width: 49; stroke-linecap: round; stroke-linejoin: round; }
+  .switch .hand { width: calc(60.5 * var(--u)); height: calc(19.8 * var(--u)); fill: none; stroke: currentColor; stroke-width: 49; stroke-linecap: round; stroke-linejoin: round; }
   .switch .say { display: none; }
   :is(.fraktur, .ascii) .switch .hand { display: none; }
   :is(.fraktur, .ascii) .switch .say { display: block; }
-  .fraktur .switch { color: #fff; font: 700 calc(20 * var(--u))/1 UnifrakturCook, serif; }
-  .ascii .switch { color: inherit; }
+  .fraktur .switch { color: #fff; font: 700 calc(22 * var(--u))/1 UnifrakturCook, serif; }
+  .ascii .switch { color: inherit; font-size: calc(15 * var(--u)); }
   /* Plain: the page as plain HTML - every box back to the browser's own
      styles (Times, blue underlined links, a grey button), in the order it's
      written, the links a list. Last here, so it outranks the rules above. */
@@ -178,6 +175,18 @@
   .plain .page .word { display: inline; }
   .plain .page .links { display: block; margin: 1em 0; padding-left: 40px; }
   .plain .page a { display: list-item; }
+  /* where the button sits, the same in every style - plain HTML too, which
+     the second selector wins back from the revert above: fixed to the
+     window at the drawing's 201, 700 (the page is centred across, its top 62
+     above the window), 96 by 44 */
+  .switch, .plain .page .switch {
+    position: fixed;
+    left: 50%; top: calc(638 * var(--u));
+    width: calc(96 * var(--u)); height: calc(44 * var(--u));
+    margin: 0;
+    box-sizing: border-box;
+    transform: translate(-50%, -50%);
+  }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 </style>
 </head>
@@ -225,7 +234,7 @@ __        __   _         _ _
     <a class="essays box" data-tag="a" href="/writings" aria-label="Writings"><span class="label">Writings</span></a>
     <a class="flower box" data-tag="a" href="https://oneyear.garden/" target="_blank" rel="noopener" aria-label="One Year"><span class="label">One Year</span></a>
   </nav>
-  <button class="switch box" data-tag="button" type="button" aria-label="Randomize the style"><svg class="hand" viewBox="13 -730 4454 760" aria-hidden="true"><path d="M43 -490l2 151l4 65l4 57l8 64l14 86l10 48l4 14l3 5l2 -2l1 -4l1 -15l0 -139l1 -42l4 -42l5 -41l7 -29l8 -28l11 -27l17 -34l23 -29l14 -14l14 -13l26 -16l8 -3l16 0l43 8l15 2M694 -482l-104 0l-28 3l-13 4l-12 8l-12 11l-12 14l-22 33l-15 28l-9 20l-5 20l-3 31l-5 100l1 24l5 17l7 11l9 10l12 10l11 5l19 9l29 9l27 6l19 2l19 1l19 -2l29 -7l27 -13l25 -19l15 -15l14 -17l13 -20l13 -22l33 -72l18 -49l9 -39l3 -34l-2 -29l-9 -46l23 139l20 143l12 68l9 41l11 40l10 30l12 29M1120 -490l-1 490l-5 -38l-3 -43l0 -51l2 -64l3 -33l5 -25l6 -24l9 -22l13 -25l13 -19l19 -21l18 -14l26 -17l26 -12l29 -9l23 -3l14 0l13 4l11 5l11 9l9 11l5 10l10 33l10 51l6 52l4 53l5 122l5 60M1642 -256l-50 0l-4 2l-7 6l-8 15l-5 18l-6 34l-2 23l0 16l2 17l4 15l6 15l9 13l8 7l15 12l18 8l17 2l8 -1l11 -4l17 -13l9 -11l8 -13l15 -29l14 -38l15 -52l14 -61l11 -62l11 -72l8 -81l6 -82l3 -67l-1 -52l1 -9l3 9l3 19l13 164l11 111l8 65l10 63l12 63l27 127l16 47l16 32M2203 -490l-33 0l-17 4l-7 4l-6 6l-6 9l-5 12l-9 30l-9 38l-7 38l-5 31l-3 30l0 31l1 31l4 30l10 44l13 36l19 35l10 13l10 13l25 21l14 8l19 10l30 10l16 3l21 3l20 0l20 -2l20 -4l18 -6l14 -8l12 -9l12 -11l10 -12l10 -14l11 -20l9 -22l8 -23l11 -47l5 -30l1 -25l-1 -39l-3 -23l-5 -21l-6 -22l-8 -20l-9 -18l-10 -18l-12 -17l-13 -15l-14 -14l-15 -12l-17 -10l-17 -9l-17 -7l-19 -5M2658 -490l0 185l1 96l2 65l6 66l3 -75l5 -58l10 -56l13 -50l16 -47l8 -16l7 -10l8 -9l9 -6l10 -4l11 -2l16 3l15 7l13 9l12 11l11 13l13 18l11 20l10 21l16 43l9 40l6 42l8 88l5 32l-14 -204l-1 -54l1 -28l2 -9l5 -11l5 -6l7 -7l10 -4l10 -2l22 1l19 6l18 7l16 9l14 11l12 13l10 14l8 17l9 21l6 24l5 24l8 64l3 74l1 104M3309 -414l0 414M3282 -661l4 8l15 10l13 3l6 0l3 -2l3 -7l1 -10l0 -11l-2 -11l-6 -14l-6 -4l-4 -1M3468 -489l297 -1l41 1l11 2l4 3l3 3l2 5l-2 7l-6 17l-20 39l-24 37l-31 41l-82 99l-64 91l-25 33l-30 34l-9 7l-9 6l102 8l89 12l96 19l103 26M4236 -233l49 2l20 -1l18 -4l8 -8l7 -16l10 -36l23 -62l11 -42l2 -16l0 -13l-3 -7l-9 -11l-16 -15l-23 -13l-24 -9l-25 -4l-29 -2l-20 2l-21 7l-19 12l-18 16l-21 25l-14 23l-14 31l-11 34l-7 34l-2 34l2 26l4 23l8 32l12 30l13 27l16 25l19 23l20 20l21 17l23 15l24 12l25 10l26 7l36 4l27 1l27 -2l26 -6"/></svg><span class="say">Randomize</span></button>
+  <button class="switch box" data-tag="button" type="button" aria-label="Change the style"><svg class="hand" viewBox="13 -730 2964 970" aria-hidden="true"><path d="M390 -427l-11 -5l-24 -14l-26 -12l-33 -12l-41 -12l-27 -5l-25 -3l-24 1l-18 4l-17 7l-16 10l-16 13l-14 17l-23 34l-13 25l-12 25l-5 20l-2 34l1 34l9 74l9 52l10 36l10 27l13 26l15 21l17 14l18 10l19 5l20 1l20 -2l21 -4l87 -26M548 -700l2 438l2 135l3 49l4 -68l3 -22l7 -31l10 -31l13 -29l14 -29l12 -20l18 -24l15 -16l21 -19l17 -11l17 -8l18 -5l18 -2l19 2l15 7l11 12l11 19l7 23l6 38l22 181l15 111M1269 -482l-104 0l-28 3l-13 4l-12 8l-12 11l-12 14l-22 33l-15 28l-9 20l-5 20l-3 31l-5 100l1 24l5 17l7 11l9 10l13 10l10 5l20 9l28 9l27 6l19 2l19 1l19 -2l29 -7l27 -13l26 -19l14 -15l14 -17l13 -20l13 -22l33 -72l17 -49l10 -39l3 -34l-2 -29l-9 -46l22 139l21 143l12 68l9 41l11 40l10 30l12 29M1695 -490l-1 490l-5 -38l-3 -43l0 -51l2 -64l3 -33l5 -25l6 -24l8 -22l14 -25l12 -19l20 -21l18 -14l26 -17l26 -12l28 -9l24 -3l14 0l13 4l11 5l11 9l9 11l5 10l10 33l10 51l6 52l4 53l5 122l5 60M2353 -389l-71 -1l-46 4l-22 5l-24 6l-24 9l-13 8l-10 9l-4 5l-4 11l3 43l7 40l11 38l6 13l7 12l13 15l11 7l11 5l18 5l17 3l17 1l16 -1l16 -4l15 -6l15 -8l14 -10l17 -16l19 -24l16 -28l11 -26l9 -29l9 -39l23 -131l3 -13l2 -4l3 29l-2 72l0 107l2 142l6 93l19 158l-1 24l-4 20l-6 12l-5 5l-11 10l-19 10l-19 7l-19 6l-27 4l-26 1l-27 -2l-20 -4l-26 -7l-25 -10l-19 -9l-24 -15l-17 -12l-21 -19l-14 -16M2746 -233l49 2l20 -1l18 -4l8 -8l7 -16l10 -36l23 -62l11 -42l2 -16l0 -13l-3 -7l-9 -11l-16 -15l-23 -13l-24 -9l-25 -4l-29 -2l-20 2l-21 7l-19 12l-18 16l-21 25l-14 23l-14 31l-11 34l-7 34l-2 34l2 26l4 23l8 32l12 30l13 27l16 25l19 23l20 20l21 17l23 15l24 12l25 10l26 7l36 4l27 1l27 -2l26 -6"/></svg><span class="say">change</span></button>
 </main>
 <script>
   const bloom = document.querySelector('.bloom');

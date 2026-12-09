@@ -387,15 +387,32 @@
   .fraktur .switch { color: #fff; font: 700 calc(22 * var(--u))/1 UnifrakturCook, serif; }
   .ascii .switch { color: inherit; font-size: calc(15 * var(--u)); }
   /* Plain: the page as plain HTML - every box back to the browser's own
-     styles (Times, blue underlined links, a grey button), in the order it's
-     written, the links a list. Last here, so it outranks the rules above. */
-  .plain body { margin: 8px; }
+     styles (Times, blue underlined links, a grey button), but each where
+     the other styles have it (Sam): the heading on the title's middle, each
+     link on its icon's middle. Last here, so it outranks the rules above;
+     the positions are won back from the revert by coming after it. */
   .plain .page, .plain .page * { all: revert; }
+  .plain .page { position: absolute; left: calc(50% - var(--w) / 2); top: calc(-62 * var(--u)); width: var(--w); }
   .plain .page > img, .plain .page .bloom, .plain .page .art, .plain .page .hand, .plain .page .wordart { display: none; }
-  .plain .page .title { display: block; margin: 0.67em 0; font-size: 2em; font-weight: bold; }
+  .plain .page .title {
+    position: absolute;
+    left: calc(200.6 * var(--u)); top: calc(380.5 * var(--u));
+    transform: translate(-50%, -50%);
+    font-size: 2em; font-weight: bold;   /* an h1's */
+    white-space: nowrap;
+  }
   .plain .page .word { display: inline; }
-  .plain .page .links { display: block; margin: 1em 0; padding-left: 40px; }
-  .plain .page a { display: list-item; }
+  .plain .page a {
+    position: absolute;
+    padding: calc(13 * var(--u)) calc(12 * var(--u));   /* a fingertip round each, unseen */
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
+  .plain .page .x { left: calc(67.9 * var(--u)); top: calc(494 * var(--u)); }
+  .plain .page .ig { left: calc(177 * var(--u)); top: calc(560.5 * var(--u)); }
+  .plain .page .li { left: calc(287.9 * var(--u)); top: calc(554.5 * var(--u)); }
+  .plain .page .essays { left: calc(291.5 * var(--u)); top: calc(295.1 * var(--u)); }
+  .plain .page .flower { left: calc(133.1 * var(--u)); top: calc(241.4 * var(--u)); }
   /* where the button sits, the same in every style - plain HTML too, which
      the second selector wins back from the revert above: fixed to the
      window at the drawing's 201, 730 (the page is centred across, its top 62

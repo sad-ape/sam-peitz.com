@@ -175,7 +175,7 @@
   .threed .x { --fill: linear-gradient(90deg, #ff2a2a, #ffee00, #33ee33, #00ccff, #ff44ff); }
   .threed .ig { --fill: linear-gradient(#ffc8ff, #ff33cc 55%, #8a00c8); }
   .threed .li { --fill: linear-gradient(#efffb0, #66ff33 50%, #00a080); }
-  .threed .essays { --fill: linear-gradient(#fff36b, #ff8a00 55%, #e00000); }
+  .threed .essays { --fill: linear-gradient(#fff36b, #ff8a00 55%, #e00000); top: calc(245 * var(--u)); }   /* 28 higher, clear of the arch's 's (Sam) */
   .threed .flower { --fill: linear-gradient(#fffbd0, #ffd400 45%, #b07800 55%, #ffe680); }
   .threed .switch {
     color: #e00000;
@@ -351,6 +351,7 @@
   :is(.fraktur, .ascii, .threed, .photoshop, .desktop) .page > img, :is(.fraktur, .ascii, .threed, .photoshop, .desktop) .bloom { visibility: hidden; }
   .label { display: none; }
   :is(.fraktur, .ascii, .threed, .photoshop, .desktop) .label { display: block; }
+  :is(.threed, .photoshop) .label { padding: 0.3em 0.15em; margin: -0.3em -0.15em; }   /* their gradients fill only the box, so it reaches round the whole letters - a g's tail, Chalkboard's tall tops - at no size to the link */
   :is(.fraktur, .ascii, .threed, .photoshop) .page a {
     width: auto;
     height: auto;
@@ -397,11 +398,13 @@
   .plain .page a { display: list-item; }
   /* where the button sits, the same in every style - plain HTML too, which
      the second selector wins back from the revert above: fixed to the
-     window at the drawing's 201, 700 (the page is centred across, its top 62
-     above the window), 96 by 44 */
+     window at the drawing's 201, 730 (the page is centred across, its top 62
+     above the window; Sam had it moved down from 700), but never closer than
+     22 to the window's bottom edge (on a computer the drawing fits the
+     window's height), 96 by 44 */
   .switch, .plain .page .switch {
     position: fixed;
-    left: 50%; top: calc(638 * var(--u));
+    left: 50%; top: calc(668 * var(--u)); top: min(calc(668 * var(--u)), calc(100dvh - 44 * var(--u)));
     width: calc(96 * var(--u)); height: calc(44 * var(--u));
     margin: 0;
     box-sizing: border-box;

@@ -101,28 +101,120 @@
   .divs .box { outline-color: #0000ff; background-color: rgba(0, 0, 255, 0.03); }
   .divs .box::before { opacity: 1; }
   .divs .page a { border-radius: 0; }
+  /* The other style, from the switch at the bottom: the same page set in
+     UnifrakturCook (fonts/: Google Fonts' file, OFL), white on black. Each
+     word sits where the drawing has its own - the title on the drawn words'
+     baselines, each link's word on its icon's middle. */
+  @font-face { font-family: UnifrakturCook; src: url(fonts/UnifrakturCook-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+  .fraktur, .fraktur body { background: #000; }
+  .fraktur .page { color: #fff; font: 700 calc(26 * var(--u))/1 UnifrakturCook, serif; }
+  .fraktur .page > img, .fraktur .bloom { visibility: hidden; }
+  .fraktur .word .hidden { left: 0; width: auto; height: auto; overflow: visible; clip-path: none; font-size: calc(68 * var(--u)); }
+  .fraktur .sams .hidden { top: calc(7.6 * var(--u)); }   /* its baseline at 368, as drawn */
+  .fraktur .site .hidden { top: calc(5.8 * var(--u)); }   /* at 460 */
+  .label { display: none; }
+  .fraktur .label { display: block; }
+  .fraktur .page a {
+    width: auto;
+    height: auto;
+    margin: calc(22 * var(--u)) 0 0 calc(22 * var(--u));
+    padding: calc(8 * var(--u)) calc(10 * var(--u));
+    transform: translate(-50%, -50%);
+    border-radius: 0;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .fraktur .page a:focus-visible, .fraktur .switch:focus-visible { outline-color: #fff; }
+  /* The switch: the drawn flower on one side, a Fraktur S on the other, the
+     knob on the style you're in. Switching floods the page from it. */
+  .switch {
+    position: absolute;
+    left: calc(161 * var(--u)); top: calc(680 * var(--u));
+    width: calc(80 * var(--u)); height: calc(40 * var(--u));
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+    border: calc(1 * var(--u)) solid currentColor;
+    border-radius: calc(20 * var(--u));
+    background: none; color: #0000ff; cursor: pointer; appearance: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .switch:focus-visible { outline: 1px dotted #0000ff; outline-offset: 2px; }
+  .knob {
+    position: absolute;
+    left: calc(3 * var(--u)); top: calc(3 * var(--u));
+    width: calc(32 * var(--u)); height: calc(32 * var(--u));
+    box-sizing: border-box;
+    border: calc(1 * var(--u)) solid currentColor;
+    border-radius: 50%;
+    transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .switch svg {
+    position: absolute;
+    left: calc(7 * var(--u)); top: calc(7 * var(--u));
+    width: calc(24 * var(--u)); height: calc(24 * var(--u));
+    fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .switch .s {
+    position: absolute;
+    left: calc(43 * var(--u)); top: calc(3 * var(--u));
+    width: calc(32 * var(--u)); height: calc(32 * var(--u));
+    display: flex; align-items: center; justify-content: center;
+    font: 700 calc(28 * var(--u))/1 UnifrakturCook, serif;
+    opacity: 0.4;
+  }
+  .fraktur .switch { color: #fff; }
+  .fraktur .knob { transform: translateX(calc(40 * var(--u))); background: #fff; }
+  .fraktur .switch svg { opacity: 0.4; }
+  .fraktur .switch .s { color: #000; opacity: 1; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 </style>
 </head>
 <body>
 <main class="page box" data-tag="main">
   <img src="website.svg" width="402" height="874" alt="">
   <div class="title box" data-tag="div" role="heading" aria-level="1">
-    <div class="word sams box" data-tag="div"><span class="hidden">Sam's</span></div>
+    <div class="word sams box" data-tag="div"><span class="hidden">Sam’s</span></div>
     <div class="word site box" data-tag="div"><span class="hidden">Website</span><button class="bloom box" data-tag="button" type="button" aria-label="Show the boxes" aria-pressed="false"></button></div>
   </div>
   <nav class="links">
-    <a class="x box" data-tag="a" href="https://x.com/samdape" target="_blank" rel="noopener" aria-label="X"></a>
-    <a class="ig box" data-tag="a" href="https://www.instagram.com/sam.dape/" target="_blank" rel="noopener" aria-label="Instagram"></a>
-    <a class="li box" data-tag="a" href="https://www.linkedin.com/in/samuel-peitz/" target="_blank" rel="noopener" aria-label="LinkedIn"></a>
-    <a class="essays box" data-tag="a" href="/writings" aria-label="Essays"></a>
-    <a class="flower box" data-tag="a" href="https://oneyear.garden/" target="_blank" rel="noopener" aria-label="One Year"></a>
+    <a class="x box" data-tag="a" href="https://x.com/samdape" target="_blank" rel="noopener" aria-label="X"><span class="label">X</span></a>
+    <a class="ig box" data-tag="a" href="https://www.instagram.com/sam.dape/" target="_blank" rel="noopener" aria-label="Instagram"><span class="label">ig</span></a>
+    <a class="li box" data-tag="a" href="https://www.linkedin.com/in/samuel-peitz/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="label">Li</span></a>
+    <a class="essays box" data-tag="a" href="/writings" aria-label="Writings"><span class="label">Writings</span></a>
+    <a class="flower box" data-tag="a" href="https://oneyear.garden/" target="_blank" rel="noopener" aria-label="One Year"><span class="label">One Year</span></a>
   </nav>
+  <button class="switch box" data-tag="button" type="button" role="switch" aria-checked="false" aria-label="Fraktur"><span class="knob"></span><svg viewBox="122.8 224.4 20.5 33.5" aria-hidden="true"><path d="M131.142 239.404C131.142 239.369 131.113 241.334 130.84 245.853C130.598 248.39 130.143 251.422 129.902 253.367C129.661 255.312 129.647 256.079 129.515 256.439"/><path d="M131.271 239.515C129.861 239.507 126.568 239.359 125.574 238.849C125.13 238.621 124.876 238.198 124.673 237.651C124.356 236.794 124.669 235.943 124.915 235.483C125.169 235.007 125.638 234.729 126.055 234.502C127.101 233.932 128.303 234.349 128.493 234.511C129.031 234.97 126.805 233.302 125.861 231.989C125.358 231.289 125.382 230.108 125.4 229.048C125.42 227.919 126.678 227.217 127.578 226.724C129.135 225.871 132.001 226.462 133.078 226.869C133.593 227.064 133.929 227.468 134.181 227.823C134.418 228.157 134.456 228.711 134.578 229.196C134.905 230.506 138.338 229.49 139.966 230.254C140.985 230.733 141.373 231.921 141.64 233.072C141.762 233.599 141.613 234.11 141.416 234.558C140.951 235.619 139.325 235.999 137.313 236.34C136.782 236.429 136.309 236.386 136.196 236.423C135.575 236.626 137.714 237.3 138.72 238.345C139.071 238.71 139.133 239.212 139.197 239.718C139.23 239.975 139.159 240.239 139.022 240.48C138.1 241.317 136.167 242.024 133.535 242.27C133.066 242.236 132.906 242.122 132.741 242.005"/><path d="M131.872 234.635C131.872 234.65 131.872 235.059 131.938 235.668C131.962 235.886 132.137 235.881 132.273 235.867C132.548 235.838 132.793 235.73 132.986 235.595C133.175 235.463 133.195 235.155 133.154 234.882C133.111 234.767 133.022 234.701 132.893 234.666C132.764 234.63 132.597 234.628 132.426 234.626"/><path d="M129.244 249.207C129.266 248.585 129.236 247.275 128.859 246.724C128.551 246.272 127.897 246.098 127.22 245.948C126.756 245.845 126.358 245.98 126.107 246.111C125.786 246.279 125.54 246.54 125.37 246.759C125.216 246.956 125.195 247.367 125.227 247.862C125.279 248.672 126.675 249.542 127.483 250.036C127.959 250.209 128.415 250.346 128.729 250.431C128.872 250.474 128.982 250.521 129.094 250.568"/><path d="M130.459 250.015C130.482 249.921 132.093 248.715 134.499 247.122C136.172 246.013 137.464 246.013 138.114 246.048C138.366 246.062 138.451 246.173 138.502 246.376C138.629 246.887 138.513 247.339 138.318 247.602C137.767 248.343 135.642 249.343 134.237 249.993C134.025 250.055 133.759 250.12 133.178 250.162C132.597 250.204 131.708 250.223 130.792 250.242"/></svg><span class="s" aria-hidden="true">S</span></button>
 </main>
 <script>
   const bloom = document.querySelector('.bloom');
   const show = on => { document.documentElement.classList.toggle('divs', on); bloom.setAttribute('aria-pressed', on); };
   show(document.documentElement.classList.contains('divs'));
   bloom.addEventListener('click', () => show(!document.documentElement.classList.contains('divs')));
+
+  // The switch: drawn or Fraktur. Where the browser has view transitions the
+  // new style floods out from the switch in a circle; elsewhere, or with
+  // reduced motion, it just changes.
+  const flip = document.querySelector('.switch');
+  const tint = document.querySelector('meta[name="theme-color"]');
+  const setStyle = on => {
+    document.documentElement.classList.toggle('fraktur', on);
+    flip.setAttribute('aria-checked', on);
+    tint.content = on ? '#000000' : '#ffffff';
+    if (on) show(false);   // the boxes belong to the drawing
+  };
+  flip.addEventListener('click', async () => {
+    const on = !document.documentElement.classList.contains('fraktur');
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return setStyle(on);
+    await document.fonts.load('700 1em UnifrakturCook').catch(() => {});
+    const r = flip.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(() => setStyle(on)).ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 700, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' });
+    });
+  });
 </script>
 </body>
 </html>

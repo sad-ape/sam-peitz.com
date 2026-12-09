@@ -103,8 +103,8 @@
   .divs .page a { border-radius: 0; }
   /* The other style, from the switch at the bottom: the same page set in
      UnifrakturCook (fonts/: Google Fonts' file, OFL), white on black. Each
-     word sits where the drawing has its own - the title on the drawn words'
-     baselines, each link's word on its icon's middle. */
+     word sits where the drawing has its own - the title round the drawn
+     words' middle, each link's word on its icon's middle. */
   @font-face { font-family: UnifrakturCook; src: url(fonts/UnifrakturCook-Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
   .fraktur, .fraktur body { background: #000; }
   .fraktur .page { color: #fff; font: 700 calc(18 * var(--u))/1 UnifrakturCook, serif; }
@@ -129,18 +129,6 @@
     white-space: nowrap;
   }
   .fraktur .page a:focus-visible, .fraktur .switch:focus-visible { outline-color: #fff; }
-  /* Printed: the letters' ink bled a little (#ink, #ink-small: edges
-     roughened, then spread and rounded, the corners filling in), and grain
-     over it all */
-  .fraktur body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-    opacity: 0.2;
-  }
   /* The switch, kept simple: the drawn flower and a Fraktur S, the style
      you're in in full, the other faint. Switching floods the page from it. */
   .switch {
@@ -168,7 +156,8 @@
 <body>
 <!-- the ink of the Fraktur style: a slow wobble and a fine roughness on the
      edges, then blurred and cut back to a hard edge a little outside the
-     letter, so it spreads and its corners round off like ink on paper -->
+     letter, so it spreads and its corners round off like ink on paper; and
+     grain in the ink itself, only inside the letters, the black left black -->
 <svg class="hidden" width="0" height="0" aria-hidden="true">
   <filter id="ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="7" result="warp"/>
@@ -176,13 +165,19 @@
     <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="fibre"/>
     <feDisplacementMap in="wobble" in2="fibre" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough"/>
     <feGaussianBlur in="rough" stdDeviation="1"/>
-    <feComponentTransfer><feFuncA type="linear" slope="6" intercept="-2.2"/></feComponentTransfer>
+    <feComponentTransfer result="ink"><feFuncA type="linear" slope="6" intercept="-2.2"/></feComponentTransfer>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11"/>
+    <feColorMatrix type="matrix" values="1.3 0 0 0 0.38  1.3 0 0 0 0.38  1.3 0 0 0 0.38  0 0 0 0 1" result="grain"/>
+    <feComposite in="grain" in2="ink" operator="in"/>
   </filter>
   <filter id="ink-small" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="4" result="fibre"/>
     <feDisplacementMap in="SourceGraphic" in2="fibre" scale="1" xChannelSelector="R" yChannelSelector="G"/>
     <feGaussianBlur stdDeviation="0.45"/>
-    <feComponentTransfer><feFuncA type="linear" slope="5" intercept="-1.8"/></feComponentTransfer>
+    <feComponentTransfer result="ink"><feFuncA type="linear" slope="5" intercept="-1.8"/></feComponentTransfer>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11"/>
+    <feColorMatrix type="matrix" values="1.1 0 0 0 0.5  1.1 0 0 0 0.5  1.1 0 0 0 0.5  0 0 0 0 1" result="grain"/>
+    <feComposite in="grain" in2="ink" operator="in"/>
   </filter>
 </svg>
 <main class="page box" data-tag="main">
@@ -193,8 +188,8 @@
   </div>
   <nav class="links">
     <a class="x box" data-tag="a" href="https://x.com/samdape" target="_blank" rel="noopener" aria-label="X"><span class="label">X</span></a>
-    <a class="ig box" data-tag="a" href="https://www.instagram.com/sam.dape/" target="_blank" rel="noopener" aria-label="Instagram"><span class="label">ig</span></a>
-    <a class="li box" data-tag="a" href="https://www.linkedin.com/in/samuel-peitz/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="label">Li</span></a>
+    <a class="ig box" data-tag="a" href="https://www.instagram.com/sam.dape/" target="_blank" rel="noopener" aria-label="Instagram"><span class="label">Instagram</span></a>
+    <a class="li box" data-tag="a" href="https://www.linkedin.com/in/samuel-peitz/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="label">LinkedIn</span></a>
     <a class="essays box" data-tag="a" href="/writings" aria-label="Writings"><span class="label">Writings</span></a>
     <a class="flower box" data-tag="a" href="https://oneyear.garden/" target="_blank" rel="noopener" aria-label="One Year"><span class="label">One Year</span></a>
   </nav>

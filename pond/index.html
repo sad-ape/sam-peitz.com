@@ -151,8 +151,9 @@
     font: inherit;
     cursor: pointer;
     pointer-events: auto;
+    transition: opacity 0.2s, visibility 0.2s;
   }
-  .waitlist input:placeholder-shown + button { visibility: hidden; }
+  .waitlist input:invalid + button { visibility: hidden; opacity: 0; }
   .waitlist .face { position: absolute; width: max-content; white-space: pre; }
   .waitlist .face.empty { color: rgba(26, 26, 26, 0.45); }
   .waitlist .face span.chosen { background: rgba(0, 26, 221, 0.2); }
@@ -174,7 +175,7 @@
 <div class="tint at-top" aria-hidden="true"></div>
 <div class="tint at-bottom" aria-hidden="true"></div>
 <form class="waitlist">
-  <input type="text" inputmode="email" name="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="name@example.com"
+  <input type="text" inputmode="email" name="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" title="name@example.com"
          placeholder="Your email" aria-label="Your email, for the Memory Pond waitlist"
          autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
   <button type="submit" aria-label="Join the waitlist">✓</button>
@@ -270,7 +271,7 @@
           const t = now - (piece.since ?? now), bend = piece.bend ? piece.bend(t) : 0, u = piece.x, v = piece.y;
           x += (Math.sin(v * 0.052 + now * 2.3) * 0.62 + Math.sin(v * 0.097 - now * 1.4 + u * 0.013) * 0.38) * bend;
           y += (Math.sin(u * 0.043 - now * 1.8) * 0.55 + Math.sin(u * 0.081 + now * 2.6 + v * 0.017) * 0.45) * bend;
-          if (piece.bobs) y += bob(t);
+          if (piece.bobs != null) y += bob(now - piece.bobs);
         }
         piece.dx = x; piece.dy = y;
         const style = piece.span.style;
@@ -341,10 +342,12 @@
         });
       });
       form.append(note);
-      return Promise.all(spans.map(([span, line], i) => new Promise((end) => {
+      const pieces = [];
+      const up = Promise.all(spans.map(([span, line], i) => new Promise((end) => {
         span.style.opacity = 0;
-        float(span, { line, pose: rising, from: start + i * 0.09, since: start, bend: riseBend, bobs: true, end });
+        pieces.push(float(span, { line, pose: rising, from: start + i * 0.09, since: start, bend: riseBend, bobs: start, end }));
       })));
+      return up.then(() => ({ note, pieces }));
     }
     function under({ x, y, w }) {
       setTimeout(() => {
@@ -411,7 +414,14 @@
       if (await answer) {
         await new Promise((r) => setTimeout(r, 200));
         stir(at);
-        await reply(["You're in.", 'Pond will be ready soon.'], performance.now() / 1000);
+        const { note, pieces } = await reply(["You're in.", 'Pond will be ready soon.'], performance.now() / 1000);
+        await new Promise((r) => setTimeout(r, 4000));
+        const later = performance.now() / 1000;
+        under(at);
+        await Promise.all(pieces.map((piece) => new Promise((end) => {
+          Object.assign(piece, { pose: sinking, from: later, since: later, bend: sinkBend, end: () => { afloat.delete(piece); end(); } });
+        })));
+        note.remove();
       } else {
         Object.assign(email, { value: address, placeholder, readOnly: false });
         email.style.visibility = button.style.visibility = '';

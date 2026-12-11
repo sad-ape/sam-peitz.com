@@ -124,18 +124,9 @@
   })();
 </script>
 <script type="module">
+  import { startPond } from './pond.min.js';
   const canvas = document.querySelector('.pond');
-  try {
-    const hex = location.hash.slice(1);
-    if (!/^[0-9a-f]{64}$/.test(hex)) throw new Error('no key');
-    const key = await crypto.subtle.importKey('raw', new Uint8Array(hex.match(/../g).map((b) => parseInt(b, 16))), 'AES-GCM', false, ['decrypt']);
-    const data = new Uint8Array(await (await fetch('pond.bin', { cache: 'no-cache' })).arrayBuffer());
-    const code = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(0, 12) }, key, data.slice(12));
-    const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
-    const { startPond } = await import(url);
-    URL.revokeObjectURL(url);
-    window.pond = startPond(canvas, undefined, { clock: document.querySelector('.clock'), switcher: document.querySelector('.switch'), onError: () => { canvas.hidden = true; } });
-  } catch { canvas.hidden = true; }
+  window.pond = startPond(canvas, undefined, { clock: document.querySelector('.clock'), switcher: document.querySelector('.switch'), onError: () => { canvas.hidden = true; } });
 </script>
 </body>
 </html>

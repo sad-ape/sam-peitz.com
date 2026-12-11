@@ -19,9 +19,13 @@
   .drawer span { white-space: nowrap; }
   .light { color: #e5e5e5; }
   .dim { opacity: 0.25; }
-  .inside { position: absolute; inset: 0; clip-path: inset(0 131.984px 292.284px 126.609px); background: #e5e5e5; }
-  .folder { display: contents; }
-  .top, .note { position: absolute; inset: 0; will-change: translate; }
+  .inside { position: absolute; inset: 0; background: #e5e5e5; box-shadow: 0 0 0 1000px #e5e5e5;
+            clip-path: polygon(-1000px -1000px, 3000px -1000px, 3000px 1707.716px, -1000px 1707.716px); }
+  .file { display: contents; }
+  .file svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .file path { fill: #e5e5e5; stroke: #000; stroke-width: 2.5px; }
+  .file :is(span, video) { left: 0; top: 0; transform-origin: 0 0; }
+  .divider { position: absolute; inset: 0; }
   video { object-fit: cover; mix-blend-mode: darken; }
   button { margin: 0; padding: 0; border: 0; background: none; border-radius: 16px; }
   button:focus-visible { outline: 4px solid #000; outline-offset: 6px; }
@@ -39,174 +43,304 @@
   <span style="--x:869.01;--y:1818.7">sam's secret files</span>
   <div class="inside">
     <img src="parts/back.svg" alt="" style="--x:218.87;--y:332.89;--w:1562.26;--h:1376.73">
-    <img src="parts/f094.svg" alt="" style="--x:329.93;--y:251.36;--w:1340.15;--h:163.81">
-    <span style="--x:854.7;--y:270.43">94</span>
-    <span style="--x:1023.53;--y:270.14">oil lamp</span>
-    <img src="parts/f095.svg" alt="" style="--x:327.93;--y:287.15;--w:1344.92;--h:163.81">
-    <span style="--x:1240.61;--y:305.93">95</span>
-    <span style="--x:1447.81;--y:305.93">oats</span>
-    <img src="parts/letter.svg" alt="" style="--x:475.41;--y:337.68;--w:325.04;--h:70.69">
-    <span class="light" style="--x:521.93;--y:351.52">O</span>
-    <span class="light" style="--x:687.93;--y:351.52">010</span>
-    <img src="parts/f096.svg" alt="" style="--x:324.7;--y:333.66;--w:1351.84;--h:163.81">
-    <span style="--x:849.7;--y:352.43">96</span>
-    <span style="--x:1047.56;--y:352.43">pants</span>
-    <img src="parts/f097.svg" alt="" style="--x:321.37;--y:369.81;--w:1357.93;--h:163.81">
-    <span style="--x:1241.61;--y:388.58">97</span>
-    <span style="--x:1427.52;--y:388.58">plane</span>
-    <div class="folder" data-rise="-403.11" data-lift="-423.11" data-out="645.72 -108.78 674.08 977.69">
-      <div class="top">
-        <img src="parts/f098.svg" alt="" style="--x:315.98;--y:414.55;--w:1367.22;--h:939.51">
-        <span style="--x:853.18;--y:435.11">98</span>
-        <span style="--x:1029.08;--y:435.11">plant 003</span>
-        <button aria-label="plant 003" aria-expanded="false" style="--x:789.68;--y:415.8;--w:450.2;--h:73.12"></button>
-      </div>
-      <div class="note">
-        <span style="--x:360.47;--y:543.84">plant 003</span>
-        <span class="dim" style="--x:360.47;--y:589.16">details</span>
-      </div>
+    <div class="file" data-edge="325.74" data-width="1335.89" data-tab="805.88 1198.81">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:854.7;--y:270.43">94</span>
+      <span style="--x:1023.53;--y:270.14">oil lamp</span>
+    </div>
+    <div class="file" data-edge="361.52" data-width="1340.66" data-tab="1173.38 1574.29">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1240.61;--y:305.93">95</span>
+      <span style="--x:1447.81;--y:305.93">oats</span>
+    </div>
+    <div class="divider" data-edge="407.12">
+      <img src="parts/letter.svg" alt="" style="--x:475.41;--y:337.68;--w:325.04;--h:70.69">
+      <span class="light" style="--x:521.93;--y:351.52">O</span>
+      <span class="light" style="--x:687.93;--y:351.52">010</span>
+    </div>
+    <div class="file" data-edge="408.03" data-width="1347.57" data-tab="805.88 1198.22">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:849.7;--y:352.43">96</span>
+      <span style="--x:1047.56;--y:352.43">pants</span>
+    </div>
+    <div class="file" data-edge="444.18" data-width="1353.67" data-tab="1176.54 1573.54">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1241.61;--y:388.58">97</span>
+      <span style="--x:1427.52;--y:388.58">plane</span>
+    </div>
+    <div class="file item" data-edge="488.92" data-width="1364.72" data-tab="789.68 1239.93" data-open="85.81" data-lift="-423.11" data-out="645.72 -108.78 674.08 977.69">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:853.18;--y:435.11">98</span>
+      <span style="--x:1029.08;--y:435.11">plant 003</span>
+      <button aria-label="plant 003" aria-expanded="false"></button>
+      <span class="note" style="--x:360.47;--y:543.84">plant 003</span>
+      <span class="note dim" style="--x:360.47;--y:589.16">details</span>
       <video src="plant-003.mp4" poster="plant-003.jpg" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback style="--x:689.59;--y:507.67;--w:567.61;--h:823.26"></video>
     </div>
-    <img src="parts/f099.svg" alt="" style="--x:314.16;--y:451.75;--w:1371.61;--h:163.81">
-    <span style="--x:1248.16;--y:470.52">99</span>
-    <span style="--x:1410.99;--y:470.52">pomelo</span>
-    <img src="parts/f100.svg" alt="" style="--x:310.28;--y:498.26;--w:1379.18;--h:163.81">
-    <span style="--x:845.51;--y:517.03">100</span>
-    <span style="--x:1036.36;--y:517.03">phisher</span>
-    <img src="parts/f101.svg" alt="" style="--x:309.43;--y:532.4;--w:1381.87;--h:163.81">
-    <span style="--x:1248.16;--y:551.18">101</span>
-    <span style="--x:1403.73;--y:551.18">palo alto</span>
-    <img src="parts/f102.svg" alt="" style="--x:304.99;--y:580.55;--w:1391.52;--h:163.81">
-    <span style="--x:845.51;--y:599.33">102</span>
-    <span style="--x:1044.76;--y:599.33">pencile</span>
-    <img src="parts/f103.svg" alt="" style="--x:301.96;--y:615.35;--w:1395.43;--h:163.81">
-    <span style="--x:1247.56;--y:634.13">103</span>
-    <span style="--x:1431.23;--y:634.13">photos</span>
-    <img src="parts/letter.svg" alt="" style="--x:843.99;--y:661.21;--w:325.04;--h:70.69">
-    <span class="light" style="--x:890.51;--y:675.05">P</span>
-    <span class="light" style="--x:1056.51;--y:675.05">012</span>
-    <img src="parts/f104.svg" alt="" style="--x:297.53;--y:652.85;--w:1406.97;--h:163.81">
-    <span style="--x:476.64;--y:671.62">104</span>
-    <span style="--x:644.43;--y:671.62">quiet</span>
-    <img src="parts/f105.svg" alt="" style="--x:294.2;--y:693.35;--w:1411.19;--h:163.81">
-    <span style="--x:1254.52;--y:712.13">105</span>
-    <span style="--x:1449.86;--y:712.13">queen</span>
-    <img src="parts/f106.svg" alt="" style="--x:291.42;--y:745.15;--w:1418.83;--h:163.81">
-    <span style="--x:845.51;--y:763.92">106</span>
-    <span style="--x:1000.36;--y:763.92">questions</span>
-    <img src="parts/f107.svg" alt="" style="--x:288.1;--y:784.01;--w:1423.07;--h:163.81">
-    <span style="--x:1255.11;--y:802.78">107</span>
-    <span style="--x:1469.49;--y:802.78">quizz</span>
-    <img src="parts/f108.svg" alt="" style="--x:284.22;--y:827.44;--w:1431.54;--h:163.81">
-    <span style="--x:851.79;--y:846.22">108</span>
-    <span style="--x:1064.44;--y:846.22">quit</span>
-    <img src="parts/f110.svg" alt="" style="--x:276.81;--y:936.79;--w:1447.44;--h:90.69">
-    <img src="parts/letter.svg" alt="" style="--x:1148;--y:866.47;--w:325.04;--h:70.69">
-    <span class="light" style="--x:1194.52;--y:880.31">Q</span>
-    <span class="light" style="--x:1360.52;--y:880.31">005</span>
-    <img src="parts/f109.svg" alt="" style="--x:275.34;--y:909.74;--w:1446.84;--h:163.81">
-    <span style="--x:856.51;--y:928.51">109</span>
-    <span style="--x:1023.53;--y:928.51">raccoon</span>
-    <img src="parts/f111.svg" alt="" style="--x:274.33;--y:948.54;--w:1449.69;--h:163.81">
-    <span style="--x:1269.02;--y:967.32">111</span>
-    <span style="--x:1480.73;--y:967.32">rizz</span>
-    <img src="parts/f112.svg" alt="" style="--x:268.7;--y:982.04;--w:1459.91;--h:163.81">
-    <span style="--x:444.6;--y:1000.81">112</span>
-    <span style="--x:644.43;--y:1000.81">rum</span>
-    <div class="folder" data-rise="-783.84" data-lift="-784" data-out="558.11 343.14 924.44 963.26">
-      <div class="top">
-        <img src="parts/f113.svg" alt="" style="--x:269.98;--y:1027.1;--w:1462.22;--h:939.51">
-        <span style="--x:1269.52;--y:1047.65">113</span>
-        <span style="--x:1403.12;--y:1047.65">generic guy</span>
-        <button aria-label="generic guy" aria-expanded="false" style="--x:1200.48;--y:1028.35;--w:450.1;--h:73.12"></button>
-      </div>
-      <div class="note">
-        <span style="--x:360.47;--y:1156.54">generic guy</span>
-        <span class="dim" style="--x:360.47;--y:1201.86">details</span>
-      </div>
+    <div class="file" data-edge="526.12" data-width="1367.34" data-tab="1182.38 1580.92">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1248.16;--y:470.52">99</span>
+      <span style="--x:1410.99;--y:470.52">pomelo</span>
+    </div>
+    <div class="file" data-edge="572.63" data-width="1374.92" data-tab="795.88 1204.47">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:845.51;--y:517.03">100</span>
+      <span style="--x:1036.36;--y:517.03">phisher</span>
+    </div>
+    <div class="file" data-edge="606.77" data-width="1377.61" data-tab="1189.21 1588.3">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1248.16;--y:551.18">101</span>
+      <span style="--x:1403.73;--y:551.18">palo alto</span>
+    </div>
+    <div class="file" data-edge="654.92" data-width="1387.25" data-tab="795.88 1206.91">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:845.51;--y:599.33">102</span>
+      <span style="--x:1044.76;--y:599.33">pencile</span>
+    </div>
+    <div class="file" data-edge="689.72" data-width="1391.17" data-tab="1191.16 1594.93">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1247.56;--y:634.13">103</span>
+      <span style="--x:1431.23;--y:634.13">photos</span>
+    </div>
+    <div class="divider" data-edge="730.65">
+      <img src="parts/letter.svg" alt="" style="--x:843.99;--y:661.21;--w:325.04;--h:70.69">
+      <span class="light" style="--x:890.51;--y:675.05">P</span>
+      <span class="light" style="--x:1056.51;--y:675.05">012</span>
+    </div>
+    <div class="file" data-edge="727.22" data-width="1402.71" data-tab="401.81 785.89">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:476.64;--y:671.62">104</span>
+      <span style="--x:644.43;--y:671.62">quiet</span>
+    </div>
+    <div class="file" data-edge="767.72" data-width="1406.93" data-tab="1193.11 1600.84">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1254.52;--y:712.13">105</span>
+      <span style="--x:1449.86;--y:712.13">queen</span>
+    </div>
+    <div class="file" data-edge="819.52" data-width="1414.57" data-tab="795.88 1212.4">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:845.51;--y:763.92">106</span>
+      <span style="--x:1000.36;--y:763.92">questions</span>
+    </div>
+    <div class="file" data-edge="858.38" data-width="1418.81" data-tab="1192.13 1613.66">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1255.11;--y:802.78">107</span>
+      <span style="--x:1469.49;--y:802.78">quizz</span>
+    </div>
+    <div class="file" data-edge="901.81" data-width="1427.28" data-tab="795.88 1212.4">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:851.79;--y:846.22">108</span>
+      <span style="--x:1064.44;--y:846.22">quit</span>
+    </div>
+    <div class="file" data-edge="938.04" data-width="1431.7">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+    </div>
+    <div class="divider" data-edge="935.91">
+      <img src="parts/letter.svg" alt="" style="--x:1148;--y:866.47;--w:325.04;--h:70.69">
+      <span class="light" style="--x:1194.52;--y:880.31">Q</span>
+      <span class="light" style="--x:1360.52;--y:880.31">005</span>
+    </div>
+    <div class="file" data-edge="984.11" data-width="1442.58" data-tab="795.88 1213.63">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:856.51;--y:928.51">109</span>
+      <span style="--x:1023.53;--y:928.51">raccoon</span>
+    </div>
+    <div class="file" data-edge="1022.92" data-width="1445.43" data-tab="1197.99 1620.76">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1269.02;--y:967.32">111</span>
+      <span style="--x:1480.73;--y:967.32">rizz</span>
+    </div>
+    <div class="file" data-edge="1056.41" data-width="1455.65" data-tab="370.68 765.14">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:444.6;--y:1000.81">112</span>
+      <span style="--x:644.43;--y:1000.81">rum</span>
+    </div>
+    <div class="file item" data-edge="1101.47" data-width="1459.72" data-tab="1200.49 1650.62" data-open="317.63" data-lift="-784" data-out="558.11 343.14 924.44 963.26">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1269.52;--y:1047.65">113</span>
+      <span style="--x:1403.12;--y:1047.65">generic guy</span>
+      <button aria-label="generic guy" aria-expanded="false"></button>
+      <span class="note" style="--x:360.47;--y:1156.54">generic guy</span>
+      <span class="note dim" style="--x:360.47;--y:1201.86">details</span>
       <video src="generic-guy.mp4" poster="generic-guy.jpg" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback style="--x:797.81;--y:1395.82;--w:445.03;--h:684.85"></video>
     </div>
-    <img src="parts/f114.svg" alt="" style="--x:264.11;--y:1065.78;--w:1470.01;--h:163.81">
-    <span style="--x:856;--y:1086.11">114</span>
-    <span style="--x:1101.26;--y:1086.11">rain</span>
-    <img src="parts/f115.svg" alt="" style="--x:260.62;--y:1110.27;--w:1476.25;--h:163.81">
-    <span style="--x:1274.38;--y:1129.04">115</span>
-    <span style="--x:1510.99;--y:1129.04">rug</span>
-    <img src="parts/f116.svg" alt="" style="--x:259.92;--y:1156.63;--w:1483.37;--h:163.81">
-    <span style="--x:856;--y:1175.4">116</span>
-    <span style="--x:1096.73;--y:1175.4">ruby</span>
-    <img src="parts/f117.svg" alt="" style="--x:255.36;--y:1192.57;--w:1489.77;--h:163.81">
-    <span style="--x:1274.97;--y:1211.34">117</span>
-    <span style="--x:1498.49;--y:1211.34">sider</span>
-    <img src="parts/letter.svg" alt="" style="--x:532.88;--y:1195.5;--w:325.04;--h:70.69">
-    <span class="light" style="--x:579.4;--y:1209.34">R</span>
-    <span class="light" style="--x:745.4;--y:1209.34">002</span>
-    <div class="folder" data-rise="-702.18" data-lift="-769.27" data-out="601.64 632.68 791.34 768.38">
-      <div class="top">
-        <img src="parts/f118.svg" alt="" style="--x:252.73;--y:1231.35;--w:1492.97;--h:939.51">
-        <span style="--x:852.38;--y:1251.9">118</span>
-        <span style="--x:1098.07;--y:1251.9">sony</span>
-        <button aria-label="walkman - 1979" aria-expanded="false" style="--x:785.93;--y:1232.6;--w:450.2;--h:73.12"></button>
-      </div>
-      <div class="note">
-        <span style="--x:297.87;--y:1417.6">walkman - 1979</span>
-        <span class="dim" style="--x:297.87;--y:1462.92">details</span>
-      </div>
+    <div class="file" data-edge="1140.15" data-width="1465.75" data-tab="795.88 1236.16">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:856;--y:1086.11">114</span>
+      <span style="--x:1101.26;--y:1086.11">rain</span>
+    </div>
+    <div class="file" data-edge="1184.64" data-width="1471.98" data-tab="1209.42 1628.86">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1274.38;--y:1129.04">115</span>
+      <span style="--x:1510.99;--y:1129.04">rug</span>
+    </div>
+    <div class="file" data-edge="1231" data-width="1479.11" data-tab="785.88 1236.16">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:856;--y:1175.4">116</span>
+      <span style="--x:1096.73;--y:1175.4">ruby</span>
+    </div>
+    <div class="file" data-edge="1266.94" data-width="1485.5" data-tab="1217.24 1631.07">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1274.97;--y:1211.34">117</span>
+      <span style="--x:1498.49;--y:1211.34">sider</span>
+    </div>
+    <div class="divider" data-edge="1264.94">
+      <img src="parts/letter.svg" alt="" style="--x:532.88;--y:1195.5;--w:325.04;--h:70.69">
+      <span class="light" style="--x:579.4;--y:1209.34">R</span>
+      <span class="light" style="--x:745.4;--y:1209.34">002</span>
+    </div>
+    <div class="file item" data-edge="1305.72" data-width="1490.47" data-tab="785.88 1236.13" data-open="603.54" data-lift="-769.27" data-out="601.64 632.68 791.34 768.38">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:852.38;--y:1251.9">118</span>
+      <span style="--x:1098.07;--y:1251.9">sony</span>
+      <button aria-label="walkman - 1979" aria-expanded="false"></button>
+      <span class="note" style="--x:297.87;--y:1417.6">walkman - 1979</span>
+      <span class="note dim" style="--x:297.87;--y:1462.92">details</span>
       <video src="walkman.mp4" poster="walkman.jpg" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback style="--x:793.04;--y:1505.97;--w:429.97;--h:417.5"></video>
     </div>
-    <img src="parts/f119.svg" alt="" style="--x:248.53;--y:1274.86;--w:1502.11;--h:163.81">
-    <span style="--x:1274.38;--y:1293.64">119</span>
-    <span style="--x:1515.49;--y:1288.64">sun</span>
-    <img src="parts/f120.svg" alt="" style="--x:244.31;--y:1321.22;--w:1511.83;--h:163.81">
-    <span style="--x:851.79;--y:1340">120</span>
-    <span style="--x:1093.56;--y:1340">seller</span>
-    <img src="parts/f121.svg" alt="" style="--x:239.93;--y:1360.25;--w:1520.15;--h:163.81">
-    <span style="--x:1282.52;--y:1379.02">121</span>
-    <span style="--x:1510.99;--y:1379.02">sims</span>
-    <img src="parts/f122.svg" alt="" style="--x:239.93;--y:1403.52;--w:1520.15;--h:163.81">
-    <span style="--x:851.79;--y:1422.29">122</span>
-    <span style="--x:1090.06;--y:1422.29">slides</span>
-    <img src="parts/f123.svg" alt="" style="--x:234.8;--y:1442.54;--w:1530.1;--h:163.81">
-    <span style="--x:1289.47;--y:1461.32">123</span>
-    <span style="--x:1441.99;--y:1461.32">simpsons</span>
-    <img src="parts/f124.svg" alt="" style="--x:230.14;--y:1485.82;--w:1538.97;--h:163.81">
-    <span style="--x:851.79;--y:1504.59">124</span>
-    <span style="--x:1116.56;--y:1504.59">sir</span>
-    <img src="parts/f125.svg" alt="" style="--x:225.98;--y:1620.22;--w:1546.65;--h:90.69">
-    <img src="parts/letter.svg" alt="" style="--x:285.66;--y:1552.03;--w:325.04;--h:70.69">
-    <span class="light" style="--x:332.18;--y:1565.88">S</span>
-    <span class="light" style="--x:498.18;--y:1565.88">002</span>
+    <div class="file" data-edge="1349.24" data-width="1497.85" data-tab="1214.63 1637.72">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1274.38;--y:1293.64">119</span>
+      <span style="--x:1515.49;--y:1288.64">sun</span>
+    </div>
+    <div class="file" data-edge="1395.59" data-width="1507.56" data-tab="785.88 1236.16">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:851.79;--y:1340">120</span>
+      <span style="--x:1093.56;--y:1340">seller</span>
+    </div>
+    <div class="file" data-edge="1434.62" data-width="1515.89" data-tab="1218.98 1644.36">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1282.52;--y:1379.02">121</span>
+      <span style="--x:1510.99;--y:1379.02">sims</span>
+    </div>
+    <div class="file" data-edge="1477.89" data-width="1515.89" data-tab="785.88 1236.16">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:851.79;--y:1422.29">122</span>
+      <span style="--x:1090.06;--y:1422.29">slides</span>
+    </div>
+    <div class="file" data-edge="1516.92" data-width="1525.84" data-tab="1226.8 1651.73">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:1289.47;--y:1461.32">123</span>
+      <span style="--x:1441.99;--y:1461.32">simpsons</span>
+    </div>
+    <div class="file" data-edge="1560.19" data-width="1534.7" data-tab="785.87 1246.15">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+      <span style="--x:851.79;--y:1504.59">124</span>
+      <span style="--x:1116.56;--y:1504.59">sir</span>
+    </div>
+    <div class="file" data-edge="1621.47" data-width="1542.38">
+      <svg width="2000" height="2000" aria-hidden="true"><path/></svg>
+    </div>
+    <div class="divider" data-edge="1621.47">
+      <img src="parts/letter.svg" alt="" style="--x:285.66;--y:1552.03;--w:325.04;--h:70.69">
+      <span class="light" style="--x:332.18;--y:1565.88">S</span>
+      <span class="light" style="--x:498.18;--y:1565.88">002</span>
+    </div>
   </div>
 </div>
 <script>
 const drawer = document.querySelector('.drawer');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const BOX = ['--x', '--y', '--w', '--h'];
-const at = (el, k) => parseFloat(el.style.getPropertyValue(k));
+const num = (el, k) => parseFloat(el.style.getPropertyValue(k));
+const nums = s => s.split(' ').map(Number);
 
-const folders = [...drawer.querySelectorAll('.folder')].map(el => {
-  const video = el.querySelector('video'), button = el.querySelector('button');
-  return {
-    el, video, button,
-    top: el.querySelector('.top'), note: el.querySelector('.note'),
-    tab: BOX.map(k => at(button, k)),
-    rise: +el.dataset.rise, lift: +el.dataset.lift,
-    shut: BOX.map(k => at(video, k)),
-    out: el.dataset.out.split(' ').map(Number),
-    p: 0, v: 0, goal: 0,
-  };
+const X0 = 1000, YH = -7636, YV = 4242, FRONT = 1560.24;
+const scaleAt = y => (y - YH) / (FRONT - YH);
+const UP = [[8.19, 0, 15.55, 4.99, 18.58, 12.61], [37.65, 60.52], [40.68, 68.13, 48.04, 73.12, 56.23, 73.12]];
+const DOWN = [[-51.69, 73.12, -44.61, 68.6, -41.33, 61.54], [-18.14, 11.58], [-14.86, 4.52, -7.78, 0, 0, 0]];
+const TAB = 73.12;
+
+function at(f, x, y) {
+  const Y = y + f.R, d = 1 - f.E * Y;
+  return [X0 + f.s * x / d, f.y0 - f.s * Y / d, f.s / d];
+}
+const topOf = f => f.y0 - f.s * f.R / (1 - f.E * f.R);
+function riseTo(f, y) { const d = f.y0 - y; return d / (f.s + f.E * d); }
+const word = (el, x, y, x2 = x, y2 = y) => ({ el, a: [x, y], b: [x2, y2] });
+
+const files = [...drawer.querySelectorAll('.file')].map(el => {
+  const y0 = +el.dataset.edge, s = scaleAt(y0), E = s / (YV - y0);
+  const f = { el, y0, s, E, path: el.querySelector('path'), R: 0, p: 0, H: 100, tab: null, words: [],
+              W: +el.dataset.width * (1 + 20 * E) / s };
+  const spans = [...el.querySelectorAll('span')];
+  if (el.classList.contains('item')) {
+    const video = el.querySelector('video'), [a] = nums(el.dataset.tab), A = (a - X0) / s;
+    const open = +el.dataset.open, lift = +el.dataset.lift, [ox, oy, ow, oh] = nums(el.dataset.out);
+    const box = ([x, y, w, h], top) => [(x - X0) / s, (top - y) / s, w / s, h / s];
+    Object.assign(f, {
+      item: true, video, button: el.querySelector('button'), H: 865, v: 0, goal: 0,
+      tab: [A, A + 450.28],
+      shut: box(BOX.map(k => num(video, k)), y0), out: box([ox, oy, ow, oh], open),
+    });
+    f.Rmax = riseTo(f, open);
+    for (const t of spans) {
+      const x = num(t, '--x'), y = num(t, '--y');
+      f.words.push(t.classList.contains('note')
+        ? word(t, (x - X0) / s, (y0 - y) / s, (x - X0) / s, (open - y - lift) / s)
+        : word(t, A + x - a, y0 - y));
+    }
+  } else if (el.dataset.tab) {
+    const [a, b] = nums(el.dataset.tab), c = (a + b) / 2, C = (c - X0) / s, B = (b - a) / s;
+    f.tab = [C - B / 2, C + B / 2];
+    f.words = spans.map(t => word(t, C + num(t, '--x') - c, y0 - num(t, '--y')));
+  }
+  return f;
 });
+const items = files.filter(f => f.item);
 
+function draw(f) {
+  const w = f.W / 2, h = f.H, r = 20, k = 11.05;
+  const d = [['M', -w, -h], ['L', -w, -r], ['C', -w, k - r, r - k - w, 0, r - w, 0]];
+  if (f.tab) {
+    const [a, b] = f.tab, from = (p, o) => [p.length > 2 ? 'C' : 'L', ...p.map((v, i) => i % 2 ? v : v + o)];
+    d.push(['L', a, 0], ...UP.map(p => from(p, a)), ['L', b - 59.48, TAB], ...DOWN.map(p => from(p, b)));
+  }
+  d.push(['L', w - r, 0], ['C', w + k - r, 0, w, k - r, w, -r], ['L', w, -h], ['Z']);
+  f.path.setAttribute('d', d.map(([c, ...v]) => {
+    for (let i = 0; i < v.length; i += 2) {
+      const [x, y] = at(f, v[i], v[i + 1]);
+      c += `${x.toFixed(1)} ${y.toFixed(1)} `;
+    }
+    return c;
+  }).join(''));
+}
+function words(f) {
+  for (const { el, a, b } of f.words) {
+    const [x, y, g] = at(f, a[0] + (b[0] - a[0]) * f.p, a[1] + (b[1] - a[1]) * f.p);
+    el.style.transform = `translate(${x}px, ${y}px) scale(${g})`;
+  }
+}
+function scan(f) {
+  const [x, y, w, h] = f.shut.map((v, i) => v + (f.out[i] - v) * f.p), { s, E, y0 } = f, Y = y + f.R;
+  f.video.style.setProperty('--w', w);
+  f.video.style.setProperty('--h', h);
+  f.video.style.transform = `matrix3d(${s},0,0,0,${X0 * E},${y0 * E + s},0,${E},0,0,1,0,` +
+    `${s * x - X0 * E * Y + X0},${y0 - (y0 * E + s) * Y},0,${1 - E * Y})`;
+}
+function tabBox(f) {
+  const [a, b] = f.tab, c = [at(f, a, 0), at(f, b, 0), at(f, a, TAB), at(f, b, TAB)];
+  const l = Math.min(...c.map(p => p[0])), r = Math.max(...c.map(p => p[0]));
+  return [l, c[2][1], r - l, c[0][1] - c[2][1]];
+}
 function place(f) {
-  f.top.style.translate = `0 ${f.rise * f.p}px`;
-  f.note.style.translate = `0 ${f.lift * f.p}px`;
-  BOX.forEach((k, i) => f.video.style.setProperty(k, f.shut[i] + (f.out[i] - f.shut[i]) * f.p));
+  f.R = f.p * f.Rmax;
+  draw(f);
+  words(f);
+  scan(f);
+  tabBox(f).forEach((v, i) => f.button.style.setProperty(BOX[i], v));
+}
+for (const f of files) f.item ? place(f) : (draw(f), words(f));
+for (const el of drawer.querySelectorAll('.divider')) {
+  const img = el.querySelector('img');
+  el.style.transformOrigin = `${num(img, '--x') + num(img, '--w') / 2}px ${el.dataset.edge}px`;
+  el.style.scale = scaleAt(+el.dataset.edge);
 }
 
 function play(f) { f.video.play().catch(() => {}); }
 
 function pull(f) {
-  for (const g of folders) {
+  for (const g of items) {
     g.goal = g === f ? 1 : 0;
     g.button.setAttribute('aria-expanded', g === f);
   }
@@ -222,7 +356,7 @@ function step(now) {
   const dt = Math.min((now - then) / 1000, 0.05);
   then = now;
   let moving = false;
-  for (const f of folders) {
+  for (const f of items) {
     if (grip?.moved && grip.f === f) continue;
     if (f.p === f.goal && !f.v) continue;
     if (still.matches) { f.p = f.goal; f.v = 0; }
@@ -239,47 +373,26 @@ function step(now) {
   frame = moving ? requestAnimationFrame(step) : 0;
 }
 
-const Q = 4;
-const shapes = [...drawer.querySelectorAll('.inside img')].map(img => {
-  const [x, y, w, h] = BOX.map(k => at(img, k));
-  return { img, x, y, cw: Math.ceil(w / Q), ch: Math.ceil(h / Q), folder: folders.find(f => f.el.contains(img)), a: null };
-});
-const masks = new Map();
-let ready = false;
-Promise.allSettled(shapes.map(async s => {
-  const key = `${s.img.src} ${s.cw} ${s.ch}`;
-  if (!masks.has(key)) masks.set(key, s.img.decode().then(() => {
-    const c = document.createElement('canvas');
-    c.width = s.cw; c.height = s.ch;
-    const g = c.getContext('2d', { willReadFrequently: true });
-    g.drawImage(s.img, 0, 0, s.cw, s.ch);
-    const d = g.getImageData(0, 0, s.cw, s.ch).data, a = new Uint8Array(s.cw * s.ch);
-    for (let i = 0; i < a.length; i++) a[i] = d[i * 4 + 3];
-    return a;
-  }));
-  s.a = await masks.get(key);
-})).then(() => { ready = true; });
-
+function onFace(f, x, y) {
+  const d = f.y0 - y, Y = d / (f.s + f.E * d), X = (x - X0) * (1 - f.E * Y) / f.s, h = Y - f.R;
+  if (h <= 0) return h >= -f.H && Math.abs(X) <= f.W / 2;
+  return !!f.tab && h <= TAB && X >= f.tab[0] + 56.23 * h / TAB && X <= f.tab[1] - 59.48 * h / TAB;
+}
 function under(x, y) {
-  if (x < 126.609 || x > 1868.016 || y < 0 || y > 1707.716) return null;
-  for (let i = shapes.length; i--;) {
-    const s = shapes[i];
-    const cx = Math.floor((x - s.x) / Q), cy = Math.floor((y - s.y - (s.folder ? s.folder.rise * s.folder.p : 0)) / Q);
-    if (cx >= 0 && cy >= 0 && cx < s.cw && cy < s.ch && (!s.a || s.a[cy * s.cw + cx])) return s.folder || null;
-  }
+  if (y > 1707.716) return null;
+  for (let i = files.length; i--;) if (onFace(files[i], x, y)) return files[i].item ? files[i] : null;
   return null;
 }
 function hit(e, reach = 0) {
-  if (!ready) return null;
   const r = drawer.getBoundingClientRect(), u = r.width / 2000;
   const x = (e.clientX - r.left) / u, y = (e.clientY - r.top) / u;
   let f = under(x, y);
   if (f || !reach) return f;
   let d = reach / u;
-  for (const g of folders) {
-    const [tx, ty, tw, th] = g.tab, top = ty + g.rise * g.p;
-    const gap = Math.hypot(Math.max(tx - x, 0, x - tx - tw), Math.max(top - y, 0, y - top - th));
-    if (gap < d && under(tx + tw / 2, top + th / 2) === g) { f = g; d = gap; }
+  for (const g of items) {
+    const [tx, ty, tw, th] = tabBox(g);
+    const gap = Math.hypot(Math.max(tx - x, 0, x - tx - tw), Math.max(ty - y, 0, y - ty - th));
+    if (gap < d && under(tx + tw / 2, ty + th / 2) === g) { f = g; d = gap; }
   }
   return f;
 }
@@ -289,7 +402,7 @@ drawer.addEventListener('pointerdown', e => {
   const f = hit(e, e.pointerType === 'touch' ? 10 : 0);
   if (!f) return;
   drawer.setPointerCapture(e.pointerId);
-  grip = { f, id: e.pointerId, y: e.clientY, p: f.p, moved: false, trail: [[e.timeStamp, f.p]] };
+  grip = { f, id: e.pointerId, y: e.clientY, top: topOf(f), moved: false, trail: [[e.timeStamp, f.p]] };
   play(f);
 });
 drawer.addEventListener('pointermove', e => {
@@ -303,11 +416,11 @@ drawer.addEventListener('pointermove', e => {
     if (Math.abs(e.clientY - grip.y) < 6) return;
     grip.moved = true;
     drawer.style.cursor = 'grabbing';
-    for (const g of folders) if (g !== f) g.goal = 0;
+    for (const g of items) if (g !== f) g.goal = 0;
     wake();
   }
   const u = drawer.getBoundingClientRect().width / 2000;
-  let p = grip.p + (e.clientY - grip.y) / u / f.rise;
+  let p = riseTo(f, grip.top + (e.clientY - grip.y) / u) / f.Rmax;
   if (p > 1) p = 1 + (p - 1) / 3; else if (p < 0) p /= 3;
   f.p = p; f.v = 0;
   place(f);
@@ -330,9 +443,9 @@ function letGo(e) {
 drawer.addEventListener('pointerup', letGo);
 drawer.addEventListener('pointercancel', letGo);
 drawer.addEventListener('touchstart', e => { if (e.touches.length === 1 && hit(e.touches[0], 10)) e.preventDefault(); }, { passive: false });
-drawer.addEventListener('touchend', () => folders.forEach(f => f.goal && f.video.paused && play(f)));
+drawer.addEventListener('touchend', () => items.forEach(f => f.goal && f.video.paused && play(f)));
 
-for (const f of folders) f.button.addEventListener('click', () => pull(f.goal ? null : f));
+for (const f of items) f.button.addEventListener('click', () => pull(f.goal ? null : f));
 addEventListener('keydown', e => { if (e.key === 'Escape') pull(null); });
 </script>
 </body>

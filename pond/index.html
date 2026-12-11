@@ -123,7 +123,7 @@
     border-radius: 0;
     outline: 0;
     background: transparent;
-    color: #001add;
+    color: transparent;
     caret-color: #001add;
     font: inherit;
     text-align: center;
@@ -131,7 +131,8 @@
     -webkit-appearance: none;
     appearance: none;
   }
-  .waitlist input::placeholder { color: #76766c; opacity: 1; }
+  .waitlist input::placeholder { color: transparent; }
+  .waitlist input:-webkit-autofill { -webkit-text-fill-color: transparent; transition: background-color 0s 99999s; }
   .waitlist button {
     position: absolute;
     top: 0;
@@ -148,9 +149,10 @@
     pointer-events: auto;
   }
   .waitlist input:placeholder-shown + button { visibility: hidden; }
-  .waitlist .sinking { position: absolute; width: max-content; white-space: pre; color: #001add; }
+  .waitlist .face { position: absolute; width: max-content; white-space: pre; color: #001add; }
+  .waitlist .face.empty { color: #76766c; }
   .waitlist .reply { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; text-align: center; color: #1a1a1a; }
-  .waitlist .sinking span, .waitlist .reply span { display: inline-block; }
+  .waitlist .face span, .waitlist .reply span { display: inline-block; }
 </style>
 </head>
 <body>
@@ -188,15 +190,16 @@
 <script>
   (() => {
     const form = document.querySelector('.waitlist'), email = form.elements.email, button = form.querySelector('button');
+    const canvas = document.querySelector('.pond');
     const still = matchMedia('(prefers-reduced-motion: reduce)');
     const smooth = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
     const splash = (...a) => window.pond?.splash?.(...a);
     const dice = () => Array.from({ length: 10 }, () => Math.random());
-    const level = { x: 0, y: 0, spin: 0, scale: 1, blur: 0 };
+    const level = { x: 0, y: 0, spin: 0, scale: 1, blur: 0, opacity: 1 };
 
     function sinking(r, elapsed) {
       const letGo = 0.7 * r[0], s = elapsed - letGo;
-      if (s <= 0) return { ...level, opacity: 1, done: false };
+      if (s <= 0) return level;
       const fall = 1.05 + 0.3 * r[1], t = Math.min(s / fall, 1), depth = 40 * t * t * (3 - 2 * t);
       const gone = smooth(0, Math.max(2.5 - letGo - fall, 0.38), Math.max(0, s - fall));
       const swing = (0.06 + 0.06 * r[4]) * 16 * (1 - Math.exp(-s / 0.5)) * (1 - 0.7 * t);
@@ -205,12 +208,12 @@
       return {
         x: Math.cos(axis) * along + Math.cos(heading) * apart, y: Math.sin(axis) * along + Math.sin(heading) * apart,
         spin: (r[9] - 0.5) * 0.36 * Math.min(s, fall), scale: 1 - 0.0006 * depth, blur: 0.065 * depth,
-        opacity: Math.exp(-depth / 38) * (1 - gone), done: gone >= 1,
+        opacity: Math.exp(-depth / 38) * (1 - gone), over: gone >= 1,
       };
     }
     function rising(r, elapsed) {
-      if (elapsed <= 0) return { ...level, opacity: 0, done: false };
-      if (elapsed >= 0.9) return { ...level, opacity: 1, done: true };
+      if (elapsed <= 0) return { ...level, opacity: 0 };
+      if (elapsed >= 0.9) return { ...level, over: true };
       const up = smooth(0, 0.9, elapsed), depth = 40 * (1 - up);
       const swing = (0.06 + 0.06 * r[4]) * 16 * (1 - up);
       const along = swing * Math.sin(2 * Math.PI / (2 + 1.2 * r[2]) * elapsed), axis = 2 * Math.PI * r[5];
@@ -218,60 +221,94 @@
       return {
         x: Math.cos(axis) * along + Math.cos(heading) * apart, y: Math.sin(axis) * along + Math.sin(heading) * apart,
         spin: (r[9] - 0.5) * 0.132 * (1 - up), scale: 1 - 0.0006 * depth, blur: 0.065 * depth,
-        opacity: Math.exp(-depth / 38) * Math.min(1, elapsed / 0.15), done: false,
+        opacity: Math.exp(-depth / 38) * Math.min(1, elapsed / 0.15),
       };
     }
-    const play = (pieces, pose) => new Promise((done) => {
-      const start = performance.now();
-      const frame = (now) => {
-        let going = 0;
-        for (const { piece, r, delay = 0 } of pieces) {
-          const p = pose(r, (now - start) / 1000 - delay);
-          if (!p.done) going++;
-          piece.style.opacity = p.opacity.toFixed(3);
-          if (still.matches) continue;
-          piece.style.transform = `translate(${p.x.toFixed(2)}px, ${p.y.toFixed(2)}px) rotate(${p.spin.toFixed(4)}rad) scale(${p.scale.toFixed(4)})`;
-          piece.style.filter = p.blur > 0.05 ? `blur(${p.blur.toFixed(2)}px)` : '';
-        }
-        if (going) requestAnimationFrame(frame); else done();
-      };
-      requestAnimationFrame(frame);
-    });
+    const sinkBend = (t) => 6.5 * smooth(0, 0.4, t / 2.6);
+    const riseBend = (t) => 3 * Math.pow(1 - Math.min(Math.max(t / 1.4, 0), 1), 3);
+    const bob = (t) => t > 1.6 ? Math.sin((t - 1.6) * 2 * Math.PI / 4.4) * 2.4 * smooth(0, 1.2, t - 1.6) : 0;
 
-    function letters() {
-      const style = getComputedStyle(email), padding = parseFloat(style.paddingLeft);
-      const room = email.clientWidth - padding - parseFloat(style.paddingRight);
-      const line = document.createElement('div');
-      line.className = 'sinking';
-      for (const letter of email.value) line.append(Object.assign(document.createElement('span'), { textContent: letter }));
-      form.append(line);
-      const wide = line.offsetWidth;
-      line.style.left = email.offsetLeft + padding + (wide <= room ? (room - wide) / 2 : -email.scrollLeft) + 'px';
-      line.style.top = email.offsetTop + parseFloat(style.paddingTop) + 'px';
-      const from = email.getBoundingClientRect().left + padding, to = from + room, pieces = [];
-      for (const piece of line.children) {
-        const r = piece.getBoundingClientRect(), middle = r.left + r.width / 2;
-        if (middle < from || middle > to) piece.style.visibility = 'hidden';
-        else pieces.push({ piece, r: dice() });
-      }
-      return { line, pieces };
+    const afloat = new Set();
+    function float(span, more) {
+      const box = span.getBoundingClientRect(), field = form.getBoundingClientRect();
+      const piece = { span, x: box.left + box.width / 2 - field.left, y: box.top + box.height / 2 - field.top, r: dice(), ...more };
+      afloat.add(piece);
+      return piece;
     }
-    function reply(lines) {
-      const note = document.createElement('div'), words = [];
+    function ride(ms) {
+      requestAnimationFrame(ride);
+      if (!sent) mirror();
+      if (!afloat.size) return;
+      const field = form.getBoundingClientRect(), water = canvas.getBoundingClientRect(), now = ms / 1000;
+      const calm = still.matches, sway = window.pond?.sway, pieces = [...afloat];
+      const beside = (i, d) => pieces[i + d]?.line === pieces[i].line ? i + d : i;
+      const moved = pieces.map((piece) => sway && !calm ? sway(field.left - water.left + piece.x, field.top - water.top + piece.y) : [0, 0, 1]);
+      for (let pass = 0; pass < 3; pass++) {
+        for (let i = 1; i < pieces.length; i++) {
+          const over = beside(i, -1) === i ? 0 : moved[i - 1][0] - moved[i][0] - 0.25 * (pieces[i].x - pieces[i - 1].x);
+          if (over > 0) { moved[i - 1][0] -= over / 2; moved[i][0] += over / 2; }
+        }
+      }
+      pieces.forEach((piece, i) => {
+        const p = piece.pose ? piece.pose(piece.r, now - piece.from) : level;
+        if (p.over) { piece.pose = null; piece.end?.(); }
+        let x = p.x, y = p.y, spin = p.spin, scale = p.scale;
+        if (!calm) {
+          const [dx, dy, lift] = moved[i], before = beside(i, -1), after = beside(i, 1);
+          const lean = before === after ? 0 : Math.max(-0.15, Math.min(0.15, Math.atan2(moved[after][1] - moved[before][1], pieces[after].x - pieces[before].x)));
+          x += dx; y += dy; spin += lean; scale *= lift;
+          const t = now - (piece.since ?? now), bend = piece.bend ? piece.bend(t) : 0, u = piece.x, v = piece.y;
+          x += (Math.sin(v * 0.052 + now * 2.3) * 0.62 + Math.sin(v * 0.097 - now * 1.4 + u * 0.013) * 0.38) * bend;
+          y += (Math.sin(u * 0.043 - now * 1.8) * 0.55 + Math.sin(u * 0.081 + now * 2.6 + v * 0.017) * 0.45) * bend;
+          if (piece.bobs) y += bob(t);
+        }
+        const style = piece.span.style;
+        style.opacity = p.opacity.toFixed(3);
+        style.transform = calm ? '' : `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${spin.toFixed(4)}rad) scale(${scale.toFixed(4)})`;
+        style.filter = !calm && p.blur > 0.05 ? `blur(${p.blur.toFixed(2)}px)` : '';
+      });
+    }
+
+    const face = form.appendChild(Object.assign(document.createElement('div'), { className: 'face' }));
+    face.setAttribute('aria-hidden', 'true');
+    let sent = false, drawn = null;
+    function mirror() {
+      const text = email.value || email.placeholder, key = text + '\n' + email.scrollLeft + '\n' + form.style.width;
+      if (key === drawn) return;
+      drawn = key;
+      for (const piece of afloat) if (piece.face) afloat.delete(piece);
+      face.replaceChildren(...Array.from(text, (letter) => Object.assign(document.createElement('span'), { textContent: letter })));
+      face.classList.toggle('empty', !email.value);
+      const style = getComputedStyle(email), padding = parseFloat(style.paddingLeft);
+      const room = email.clientWidth - padding - parseFloat(style.paddingRight), wide = face.offsetWidth;
+      face.style.left = email.offsetLeft + padding + (wide <= room ? (room - wide) / 2 : -email.scrollLeft) + 'px';
+      face.style.top = email.offsetTop + parseFloat(style.paddingTop) + 'px';
+      const from = email.getBoundingClientRect().left + padding, to = from + room;
+      for (const span of face.children) {
+        const box = span.getBoundingClientRect(), middle = box.left + box.width / 2;
+        if (middle < from || middle > to) span.style.visibility = 'hidden';
+        else float(span, { face: true, line: 'field' });
+      }
+    }
+    requestAnimationFrame(ride);
+
+    function reply(lines, start) {
+      const note = document.createElement('div');
       note.className = 'reply';
       note.setAttribute('role', 'status');
+      const spans = [];
       lines.forEach((line, i) => {
         if (i) note.append(document.createElement('br'));
         line.split(' ').forEach((word, j) => {
           if (j) note.append(' ');
-          const piece = Object.assign(document.createElement('span'), { textContent: word });
-          piece.style.opacity = 0;
-          note.append(piece);
-          words.push({ piece, r: dice(), delay: words.length * 0.09 });
+          spans.push([note.appendChild(Object.assign(document.createElement('span'), { textContent: word })), i]);
         });
       });
       form.append(note);
-      return words;
+      return Promise.all(spans.map(([span, line], i) => new Promise((end) => {
+        span.style.opacity = 0;
+        float(span, { line, pose: rising, from: start + i * 0.09, since: start, bend: riseBend, bobs: true, end });
+      })));
     }
     function under({ x, y, w }) {
       setTimeout(() => {
@@ -288,30 +325,50 @@
       }
     }
 
+    form.addEventListener('pointerdown', (event) => splash(event.clientX, event.clientY, 0.2, 15));
+    let typed = '';
+    email.addEventListener('input', () => {
+      const before = typed, now = email.value;
+      typed = now;
+      if (now.length <= before.length) return;
+      let from = 0;
+      while (from < before.length && before[from] === now[from]) from++;
+      mirror();
+      const added = [...face.children].slice(from, from + now.length - before.length).filter((span) => span.style.visibility !== 'hidden');
+      if (!added.length) return;
+      const first = added[0].getBoundingClientRect(), last = added[added.length - 1].getBoundingClientRect();
+      splash((first.left + last.right) / 2, (first.top + first.bottom) / 2, Math.min(0.05 + 0.01 * added.length, 0.12), 6 + Math.min(added.length, 8));
+    });
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (button.disabled) return;
+      if (sent) return;
       const address = email.value.trim(), placeholder = email.placeholder;
-      button.disabled = true;
-      const sent = fetch('https://docs.google.com/forms/d/e/1FAIpQLScvpfoTGpL9Xg46Z2d4mtAoxulAGi0tKO3rb6HDw3gb07oJwQ/formResponse', {
+      sent = true;
+      const answer = fetch('https://docs.google.com/forms/d/e/1FAIpQLScvpfoTGpL9Xg46Z2d4mtAoxulAGi0tKO3rb6HDw3gb07oJwQ/formResponse', {
         method: 'POST', mode: 'no-cors', body: new URLSearchParams({ 'entry.1538806980': address }),
       }).then(() => true, () => false);
-      const { line, pieces } = letters(), box = form.getBoundingClientRect();
-      const at = { x: box.left + box.width / 2, y: box.top + box.height / 2, w: box.width };
+      const box = form.getBoundingClientRect(), at = { x: box.left + box.width / 2, y: box.top + box.height / 2, w: box.width };
+      const start = performance.now() / 1000;
+      const down = [...afloat].filter((piece) => piece.face).map((piece) => new Promise((end) => {
+        Object.assign(piece, { face: false, pose: sinking, from: start, since: start, bend: sinkBend, end: () => { afloat.delete(piece); end(); } });
+      }));
       Object.assign(email, { value: '', placeholder: '', readOnly: true });
       email.blur();
       email.style.visibility = button.style.visibility = 'hidden';
       under(at);
-      await play(pieces, sinking);
-      line.remove();
-      if (await sent) {
+      await Promise.all(down);
+      face.replaceChildren();
+      if (await answer) {
         await new Promise((r) => setTimeout(r, 200));
         stir(at);
-        await play(reply(["You're on the list.", "We'll write when it's ready."]), rising);
+        await reply(["You're on the list.", "We'll write when it's ready."], performance.now() / 1000);
       } else {
         Object.assign(email, { value: address, placeholder, readOnly: false });
         email.style.visibility = button.style.visibility = '';
-        button.disabled = false;
+        drawn = null;
+        typed = address;
+        sent = false;
       }
     });
   })();

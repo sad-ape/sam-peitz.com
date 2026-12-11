@@ -50,18 +50,23 @@
   .box {
     position: absolute;
     z-index: 2;
-    box-sizing: border-box;
-    border: 1.5px solid #0702ff;
     pointer-events: none;
     visibility: hidden;
   }
-  .box[data-of="pond"] { border-color: transparent; }
+  .box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid #0702ff;
+  }
+  .box[data-of="pond"]::after { content: none; }
+  .box[data-of="pond"]::before { bottom: calc(100% - var(--line, 0px)); padding-bottom: calc(3px + var(--line, 0px)); }
   .box::before {
     content: attr(data-tag);
     position: absolute;
-    left: -1.5px;
+    left: 0;
     bottom: 100%;
-    padding: 2px 4px 4.5px;
+    padding: 2px 4px 3px;
     font: 10px/11px ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
     color: #fff;
     background: #0702ff;

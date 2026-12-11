@@ -209,6 +209,7 @@
     const splash = (...a) => window.pond?.splash?.(...a);
     const dice = () => Array.from({ length: 10 }, () => Math.random());
     const SIZE = 12;
+    const INSET = 24;
     const level = { x: 0, y: 0, spin: 0, scale: 1, blur: 0, opacity: 1 };
 
     function sinking(r, elapsed) {
@@ -320,11 +321,10 @@
       for (const piece of afloat) if (piece.face) afloat.delete(piece);
       face.replaceChildren(...Array.from(text, (letter) => Object.assign(document.createElement('span'), { textContent: letter })));
       face.classList.toggle('empty', !email.value);
-      const style = getComputedStyle(email), padding = parseFloat(style.paddingLeft);
-      const room = email.clientWidth - padding - parseFloat(style.paddingRight), wide = face.offsetWidth;
-      face.style.left = email.offsetLeft + padding + (wide <= room ? (room - wide) / 2 : room - wide) + 'px';
-      face.style.top = email.offsetTop + (email.offsetHeight - face.offsetHeight) / 2 + 'px';
-      const from = email.getBoundingClientRect().left + padding, to = from + room;
+      const field = form.getBoundingClientRect(), room = field.width - 2 * INSET, wide = face.getBoundingClientRect().width;
+      face.style.left = INSET + (wide <= room ? (room - wide) / 2 : room - wide) + 'px';
+      face.style.top = (field.height - face.offsetHeight) / 2 + 'px';
+      const from = field.left + INSET, to = from + room;
       for (const span of face.children) {
         const box = span.getBoundingClientRect(), middle = box.left + box.width / 2;
         if (middle < from || middle > to) span.style.visibility = 'hidden';

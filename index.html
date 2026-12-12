@@ -59,11 +59,12 @@
   .li { left: calc(265.9 * var(--u)); top: calc(532.5 * var(--u)); }
   .essays { left: calc(269.5 * var(--u)); top: calc(273.1 * var(--u)); }
   .flower { left: calc(111.1 * var(--u)); top: calc(219.4 * var(--u)); }
-  .pond { left: calc(203 * var(--u)); top: calc(193 * var(--u)); }
+  .pond { left: calc(203 * var(--u)); top: calc(200 * var(--u)); }
   .pond .hand {
     position: absolute; left: 50%; top: 50%; translate: -50% -50%;
-    width: calc(37.8 * var(--u)); height: calc(19.8 * var(--u));
-    fill: none; stroke: #0000ff; stroke-width: 49; stroke-linecap: round; stroke-linejoin: round;
+    width: calc(38 * var(--u)); height: calc(24 * var(--u));
+    overflow: visible;
+    fill: none; stroke: #0000ff; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round;
   }
   .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .box { outline: 1px solid transparent; transition: outline-color 0.2s, background-color 0.2s; }
@@ -426,7 +427,7 @@
   .plain .page .li { left: calc(287.9 * var(--u)); top: calc(554.5 * var(--u)); }
   .plain .page .essays { left: calc(291.5 * var(--u)); top: calc(295.1 * var(--u)); }
   .plain .page .flower { left: calc(133.1 * var(--u)); top: calc(241.4 * var(--u)); }
-  .plain .page .pond { left: calc(225 * var(--u)); top: calc(215 * var(--u)); }
+  .plain .page .pond { left: calc(225 * var(--u)); top: calc(222 * var(--u)); }
   .switch, .plain .page .switch {
     position: fixed;
     left: 50%; top: calc(668 * var(--u)); top: min(calc(668 * var(--u)), calc(100dvh - 44 * var(--u)));
@@ -519,7 +520,7 @@ __        __   _         _ _
     <a class="li box" data-tag="a" href="https://www.linkedin.com/in/samuel-peitz/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="label">LinkedIn</span></a>
     <a class="essays box" data-tag="a" href="/writings" aria-label="Writings"><span class="label">Writings</span></a>
     <a class="flower box" data-tag="a" href="https://oneyear.garden/" target="_blank" rel="noopener" aria-label="One Year"><span class="label">One Year</span></a>
-    <a class="pond box" data-tag="a" href="/pond/" aria-label="Pond"><svg class="hand" viewBox="13 -730 1851 970" aria-hidden="true"><path d="M123 -456l0 666M98 -402l6 -11l7 -10l19 -18l28 -18l38 -19l28 -10l20 -2l18 2l16 8l13 12l12 18l10 23l10 37l7 44l4 35l0 35l-4 33l-5 27l-5 19l-10 25l-9 18l-15 23l-14 19l-17 17l-17 14l-18 11l-18 10l-18 7l-26 7l-47 8l-68 3M582 -490l-34 0l-16 4l-7 4l-6 6l-5 9l-6 12l-9 30l-9 38l-8 38l-4 31l-2 30l-1 31l1 31l4 30l10 44l13 36l19 35l10 13l10 13l25 21l14 8l19 10l30 10l16 3l20 3l21 0l20 -2l20 -4l19 -6l13 -8l13 -9l11 -11l10 -12l10 -14l11 -20l10 -22l7 -23l11 -47l4 -30l2 -25l-1 -39l-3 -23l-5 -21l-6 -22l-8 -20l-9 -18l-10 -18l-12 -17l-13 -15l-14 -14l-15 -12l-17 -10l-17 -9l-17 -7l-19 -5M1046 -490l-1 490l-5 -38l-3 -43l0 -51l2 -64l3 -33l5 -25l6 -24l9 -22l13 -25l13 -19l19 -21l18 -14l26 -17l26 -12l29 -9l23 -3l14 0l13 4l11 5l11 9l9 11l5 10l10 33l10 51l6 52l4 53l5 122l5 60M1568 -256l-50 0l-4 2l-7 6l-8 15l-5 18l-6 34l-2 23l0 16l2 17l4 15l6 15l9 13l8 7l15 12l18 8l17 2l8 -1l11 -4l17 -13l9 -11l8 -13l15 -29l14 -38l15 -52l14 -61l11 -62l11 -72l8 -81l6 -82l3 -67l-1 -52l1 -9l3 9l3 19l13 164l11 111l8 65l10 63l12 63l27 127l16 47l16 32"/></svg><span class="label">Pond</span></a>
+    <a class="pond box" data-tag="a" href="/pond/" aria-label="Pond"><svg class="hand" viewBox="-19 -12 38 24" aria-hidden="true"><path d="M0.60 0.50C1.08 1.34 2.70 4.13 3.50 5.53C4.31 6.92 5.67 8.23 5.43 8.88C5.20 9.52 3.21 9.31 2.07 9.39C0.93 9.47 -0.28 9.46 -1.42 9.37C-2.55 9.29 -3.70 9.11 -4.76 8.88C-5.82 8.65 -6.85 8.34 -7.78 7.99C-8.72 7.65 -9.60 7.24 -10.38 6.80C-11.16 6.36 -11.86 5.87 -12.45 5.36C-13.04 4.85 -13.54 4.30 -13.93 3.74C-14.32 3.18 -14.60 2.59 -14.81 2.01C-15.01 1.43 -15.11 0.84 -15.16 0.24C-15.21 -0.35 -15.18 -0.94 -15.09 -1.54C-15.00 -2.14 -14.87 -2.75 -14.63 -3.36C-14.38 -3.97 -14.09 -4.60 -13.62 -5.20C-13.16 -5.79 -12.59 -6.40 -11.85 -6.92C-11.12 -7.44 -10.21 -7.93 -9.21 -8.29C-8.22 -8.65 -7.04 -8.93 -5.90 -9.08C-4.75 -9.23 -3.49 -9.24 -2.34 -9.18C-1.18 -9.12 -0.03 -8.92 1.03 -8.72C2.08 -8.52 3.05 -8.24 3.99 -7.98C4.94 -7.73 5.80 -7.46 6.70 -7.19C7.60 -6.93 8.48 -6.68 9.39 -6.39C10.30 -6.10 11.27 -5.81 12.15 -5.44C13.04 -5.06 13.97 -4.64 14.70 -4.13C15.42 -3.63 16.10 -3.04 16.51 -2.43C16.92 -1.81 17.16 -1.12 17.18 -0.46C17.20 0.20 16.97 0.89 16.64 1.52C16.31 2.15 15.77 2.75 15.20 3.31C14.64 3.86 13.95 4.37 13.26 4.86C12.56 5.34 12.01 6.31 11.03 6.21C10.05 6.10 9.04 5.19 7.38 4.21C5.73 3.22 2.15 0.95 1.10 0.30"/><path d="M-2.32 1.42C-2.85 1.51 -4.35 1.88 -5.50 1.97C-6.64 2.07 -8.58 1.99 -9.20 1.99"/><path d="M-1.25 -0.53C-1.58 -0.78 -2.47 -1.39 -3.23 -2.05C-3.98 -2.71 -5.35 -4.09 -5.77 -4.50"/><path d="M2.30 -0.40C2.61 -0.64 3.48 -1.18 4.17 -1.80C4.86 -2.41 6.07 -3.71 6.45 -4.09"/></svg><span class="label">Pond</span></a>
   </nav>
   <button class="switch box" data-tag="button" type="button" aria-label="Change the style"><svg class="hand" viewBox="13 -730 2964 970" aria-hidden="true"><path d="M390 -427l-11 -5l-24 -14l-26 -12l-33 -12l-41 -12l-27 -5l-25 -3l-24 1l-18 4l-17 7l-16 10l-16 13l-14 17l-23 34l-13 25l-12 25l-5 20l-2 34l1 34l9 74l9 52l10 36l10 27l13 26l15 21l17 14l18 10l19 5l20 1l20 -2l21 -4l87 -26M548 -700l2 438l2 135l3 49l4 -68l3 -22l7 -31l10 -31l13 -29l14 -29l12 -20l18 -24l15 -16l21 -19l17 -11l17 -8l18 -5l18 -2l19 2l15 7l11 12l11 19l7 23l6 38l22 181l15 111M1269 -482l-104 0l-28 3l-13 4l-12 8l-12 11l-12 14l-22 33l-15 28l-9 20l-5 20l-3 31l-5 100l1 24l5 17l7 11l9 10l13 10l10 5l20 9l28 9l27 6l19 2l19 1l19 -2l29 -7l27 -13l26 -19l14 -15l14 -17l13 -20l13 -22l33 -72l17 -49l10 -39l3 -34l-2 -29l-9 -46l22 139l21 143l12 68l9 41l11 40l10 30l12 29M1695 -490l-1 490l-5 -38l-3 -43l0 -51l2 -64l3 -33l5 -25l6 -24l8 -22l14 -25l12 -19l20 -21l18 -14l26 -17l26 -12l28 -9l24 -3l14 0l13 4l11 5l11 9l9 11l5 10l10 33l10 51l6 52l4 53l5 122l5 60M2353 -389l-71 -1l-46 4l-22 5l-24 6l-24 9l-13 8l-10 9l-4 5l-4 11l3 43l7 40l11 38l6 13l7 12l13 15l11 7l11 5l18 5l17 3l17 1l16 -1l16 -4l15 -6l15 -8l14 -10l17 -16l19 -24l16 -28l11 -26l9 -29l9 -39l23 -131l3 -13l2 -4l3 29l-2 72l0 107l2 142l6 93l19 158l-1 24l-4 20l-6 12l-5 5l-11 10l-19 10l-19 7l-19 6l-27 4l-26 1l-27 -2l-20 -4l-26 -7l-25 -10l-19 -9l-24 -15l-17 -12l-21 -19l-14 -16M2746 -233l49 2l20 -1l18 -4l8 -8l7 -16l10 -36l23 -62l11 -42l2 -16l0 -13l-3 -7l-9 -11l-16 -15l-23 -13l-24 -9l-25 -4l-29 -2l-20 2l-21 7l-19 12l-18 16l-21 25l-14 23l-14 31l-11 34l-7 34l-2 34l2 26l4 23l8 32l12 30l13 27l16 25l19 23l20 20l21 17l23 15l24 12l25 10l26 7l36 4l27 1l27 -2l26 -6"/></svg><span class="say">change</span></button>
 </main>

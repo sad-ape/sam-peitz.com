@@ -180,7 +180,7 @@
 <div class="tint at-bottom" aria-hidden="true"></div>
 <form class="waitlist">
   <input type="text" inputmode="email" name="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}" title="name@example.com"
-         placeholder="Your email" aria-label="Your email, for the Memory Pond waitlist"
+         placeholder="Coming soon" aria-label="Your email, for the Memory Pond waitlist"
          autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
   <button type="submit" aria-label="Join the waitlist">✓</button>
 </form>
@@ -380,6 +380,10 @@
       }
       email.setSelectionRange(best, best);
     });
+
+    const resting = email.placeholder;
+    email.addEventListener('focus', () => { if (!sent) email.placeholder = 'Your email'; });
+    email.addEventListener('blur', () => { if (!sent) email.placeholder = resting; });
 
     form.addEventListener('pointerdown', (event) => splash(event.clientX, event.clientY, 0.2, 15));
     let typed = '';

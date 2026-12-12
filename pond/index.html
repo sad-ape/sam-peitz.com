@@ -437,7 +437,7 @@
   })();
 </script>
 <script type="module">
-  import { startPond } from './pond.min.js';
+  import { startPond } from './pond.min.js?v=f2a89bc4c3';
   const canvas = document.querySelector('.pond');
   window.pond = startPond(canvas, undefined, { clock: document.querySelector('.clock'), switcher: document.querySelector('.switch'), onError: () => { canvas.hidden = true; } });
 </script>
